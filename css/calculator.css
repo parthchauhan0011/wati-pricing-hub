@@ -498,6 +498,10 @@
   .pendbar b{font-weight:500}
   .pendbar .int-only{color:var(--ink-soft)}
   .acts2{display:flex;justify-content:center;padding:0 24px 18px;margin-top:-10px}
+  @media print{                               /* a saved PDF can go to a customer */
+    .int-only,:root[data-internal="on"] .int-only{display:none!important}
+    .acts2{display:none}
+  }
   .linkbtn{font-family:var(--font);font-size:12.5px;font-weight:500;background:none;border:0;
     color:var(--ink-soft);cursor:pointer;padding:6px 10px;border-radius:999px;
     text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px}

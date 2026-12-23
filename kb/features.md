@@ -185,7 +185,7 @@ Search words help the Ask box and the page search find a row by other names.
 | WhatsApp Pay APIs | n | n | y |  |  |  |
 
 ## shopify | Shopify
-> The Shopify app is billed separately at USD 4.99 a month on every plan (the Features tab lists 4.9).
+> The Shopify app is billed separately at USD 4.99 a month on every plan.
 
 | Feature | Growth | Pro | Business | Note | Tag | Search words |
 | --- | --- | --- | --- | --- | --- | --- |

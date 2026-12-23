@@ -38,7 +38,7 @@ then run the checks (`python3 tools/test.py`) and push the one file.
 ## Column guide
 
 - **Plan prices:** Extra users: '-' means the plan cannot add seats. Growth sells no extra seats outside Brazil and LATAM (decided 4 Dec 2026), even where the sheet or Chargebee carries a price.
-- **Other fees:** Extra WhatsApp numbers are Business only. Shopify is USD 4.99 a month everywhere.
+- **Other fees:** Extra WhatsApp numbers are Business only. Shopify is USD 4.99 a month everywhere (confirmed by Naman, 23 Dec 2026).
 - **Rate card add-ons:** domain = custom domain (one time); wh = 2 extra webhooks a month, for the plans in whp (g = Growth, gp = Growth and Pro); ctwa = CTWA add-on; ipw = IP whitelisting; teams = Teams power user (500 teams); host = dedicated hosting (Business yearly); onb = dedicated onboarding (one time); wh10 = up to 10 webhooks on Business.
 - **Extra automation trigger bands:** You pay the first band that covers the need above the plan's included triggers.
 - **Extra Wati AI credit bands:** Credits are one pool for Wati AI and Astra, bought from 2,000, and do not roll over.
@@ -86,7 +86,6 @@ file, delete its pending row, and mark the question "Applied" in the sheet.
 
 | id | field | Q | note |
 | --- | --- | --- | --- |
-| * | shopify | 16 | USD 4.99 (support) or 4.90 (Features tab). |
 | * | aiTop | 17 | Flat, or per extra 100,000 credits. |
 
 ## Change log
@@ -98,3 +97,4 @@ file, delete its pending row, and mark the question "Applied" in the sheet.
 | hongkong, brazil, uk | addon.byoa currency | billed in USD in the old calculators | plan currency (HKD 800, BRL 600, GBP 100) | Chargebee AI-Operator item prices, re-read 23 Dec 2026 |
 | middle-east | home countries | incl. Lebanon | Lebanon and Syria moved to ROW East | billing, 10 Dec 2026 |
 | sar, aed | new price lists | - | SAR and AED calculators | sheet SAR/AED tabs, launch 16 Dec 2026 |
+| * | shopify | USD 4.99 (pending) | USD 4.99 (confirmed) | Naman, Q16 in the pricing questions sheet (23 Dec 2026) |

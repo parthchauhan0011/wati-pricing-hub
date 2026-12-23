@@ -21,7 +21,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: shopify app cost
 - ask: shopify features per plan
 - words: shopify store ecommerce app cost
-- answer: Yes. The Shopify app is billed separately at USD 4.99 a month on every plan (the rate card's Features tab lists 4.9). Catalog sync, checkout, abandoned cart recovery and Shopify triggers work on every plan. Segment sync, the newer triggers and Astra for Shopify need Pro or Business. CDP attributes and campaign ROI are Business only.
+- answer: Yes. The Shopify app is billed separately at USD 4.99 a month on every plan. Catalog sync, checkout, abandoned cart recovery and Shopify triggers work on every plan. Segment sync, the newer triggers and Astra for Shopify need Pro or Business. CDP attributes and campaign ROI are Business only.
 - link: [Integrating Shopify](https://support.wati.io/en/collections/15693016-integrating-shopify)
 - rows: Shopify app ;; Astra for Shopify (AI commerce agent) ;; Shopify CDP attributes (lifetime spend, AOV, lifecycle stage)
 

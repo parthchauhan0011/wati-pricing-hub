@@ -355,6 +355,7 @@
 
   /* ------------------------------------------------------------ navigation */
   function open(view, list, how) {
+    if (!ORDER.length) return;            // nothing to open before the price lists load
     if (!LISTS[list]) list = ORDER[0];
     if (view !== "calc") view = "compare";
     if (view === S.view && list === S.list) return;
@@ -427,6 +428,8 @@
     return { view: view || "compare", list: id || null };
   }
   window.addEventListener("hashchange", function () {
+    /* still loading the price lists: start-up reads the address itself once they are in */
+    if (!ORDER.length) return;
     var r = parseHash(); if (!r) return;
     open(r.view, r.list || S.list || defaultList(), "link");
   });

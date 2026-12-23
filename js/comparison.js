@@ -84,7 +84,7 @@ function priceRows(v) {
     row("Quarterly price (per month)", function (x, p) { return v.noQuarterly ? "n:not launched" : vm(v, x.q) + pq(v, "plan." + p + ".q"); }, pendOpt(v, planF("q").concat(["cycle.quarterly"]), v.noQuarterly ? { note: "Quarterly billing is live in every region except China." } : null)),
     row("Annual price (per month)", function (x, p) { return vm(v, x.a) + pq(v, "plan." + p + ".a"); }, pendOpt(v, planF("a"))),
     row("Annual, billed upfront", function (x, p) { return vm(v, x.a * 12) + pq(v, "plan." + p + ".a"); }),
-    row("Annual saving vs monthly", function (x) { var s = Math.round((1 - x.a / x.m) * 100); return s > 0 ? s + "%" : "None"; }, { note: "Where the sheet sets annual equal to monthly, quarterly is the cheapest cycle." })
+    row("Annual saving vs monthly", function (x) { var s = Math.round((1 - x.a / x.m) * 100); return s > 0 ? s + "%" : "None"; }, { note: "Where annual is priced the same as monthly, quarterly is the cheapest cycle." })
   ];
   return rows;
 }
@@ -151,7 +151,7 @@ function addonRows(v) {
   s("Dedicated hosting", "n", "n", S.host + " / month", { note: "Annual plans only." });
   u("byoa", v.id === "singapore" || v.id === "malaysia" || v.id === "indonesia" ? "Bring your own AI agent (AI Operator)" : "Bring your own AI agent (BYOA)");
   s("Dedicated onboarding", S.onb + " one-time", S.onb + " one-time", "y", { note: "Sold with monthly Growth and Pro plans." });
-  s("Multiple social channel accounts", "n", "a:price not in sheet", "y:up to 10 each", { note: "Pro add-on (Dec 2026): up to 10 Instagram, 10 Messenger and 10 TikTok accounts.", tag: "new" });
+  s("Multiple social channel accounts", "n", "a:price to be confirmed", "y:up to 10 each", { note: "Pro add-on (Dec 2026): up to 10 Instagram, 10 Messenger and 10 TikTok accounts.", tag: "new" });
   s("Shopify app", "USD 4.99 / month" + pq(v, "shopify"), "USD 4.99 / month" + pq(v, "shopify"), "USD 4.99 / month" + pq(v, "shopify"), pendOpt(v, ["shopify"]));
   return rows;
 }
