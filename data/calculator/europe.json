@@ -1,0 +1,244 @@
+{
+ "_about": "Calculator text and settings for the Europe & UK price lists: currencies shown, number format, home countries at the top of the country list, and the region notes (q1 = question 1 note, q8 = add-ons note, rn = rate-currency note). Prices are not here: they are in kb/pricing/europe.md.",
+ "lists": {
+  "europe": {
+   "planSymbol": "€",
+   "defaultOutCcy": "EUR",
+   "currencies": [
+    {
+     "country": "Austria",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Belgium",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Bulgaria",
+     "ccy": "BGN"
+    },
+    {
+     "country": "Croatia",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Cyprus",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Czech Republic",
+     "ccy": "CZK"
+    },
+    {
+     "country": "Denmark",
+     "ccy": "DKK"
+    },
+    {
+     "country": "Estonia",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Finland",
+     "ccy": "EUR"
+    },
+    {
+     "country": "France",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Germany",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Greece",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Hungary",
+     "ccy": "HUF"
+    },
+    {
+     "country": "Ireland",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Italy",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Latvia",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Lithuania",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Luxembourg",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Malta",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Netherlands",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Poland",
+     "ccy": "PLN"
+    },
+    {
+     "country": "Portugal",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Romania",
+     "ccy": "RON"
+    },
+    {
+     "country": "Slovakia",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Slovenia",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Spain",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Sweden",
+     "ccy": "SEK"
+    },
+    {
+     "country": "Switzerland",
+     "ccy": "CHF"
+    },
+    {
+     "country": "Belarus",
+     "ccy": "BYN"
+    },
+    {
+     "country": "Bosnia and Herzegovina",
+     "ccy": "BAM"
+    },
+    {
+     "country": "Georgia",
+     "ccy": "GEL"
+    },
+    {
+     "country": "Kosovo",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Liechtenstein",
+     "ccy": "CHF"
+    },
+    {
+     "country": "Monaco",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Montenegro",
+     "ccy": "EUR"
+    },
+    {
+     "country": "North Macedonia",
+     "ccy": "MKD"
+    },
+    {
+     "country": "San Marino",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Serbia",
+     "ccy": "RSD"
+    },
+    {
+     "country": "Vatican City",
+     "ccy": "EUR"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "de": "de",
+    "fr": "fr",
+    "es": "es-419",
+    "pt": "pt-BR"
+   },
+   "homeIsos": [
+    "AT",
+    "BY",
+    "BE",
+    "BA",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "GE",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "XK",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MK",
+    "MT",
+    "MC",
+    "ME",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SM",
+    "RS",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "VA"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Euro-area and wider European billing. Uses the USD West usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {
+    "de": "Abrechnung für die Eurozone und das weitere Europa. Nutzt die Preisliste USD West.",
+    "fr": "Facturation pour la zone euro et le reste de l’Europe. Utilise la grille USD West.",
+    "es": "Facturación para la zona euro y el resto de Europa. Usa la tarifa USD West.",
+    "pt": "Cobrança para a zona do euro e o restante da Europa. Usa a tabela USD West."
+   }
+  },
+  "uk": {
+   "planSymbol": "£",
+   "defaultOutCcy": "GBP",
+   "currencies": [
+    {
+     "country": "United Kingdom",
+     "ccy": "GBP"
+    }
+   ],
+   "locales": {
+    "en": "en-US"
+   },
+   "homeIsos": [
+    "GB"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">UK billing in pounds. Uses the USD West usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {}
+  }
+ }
+}

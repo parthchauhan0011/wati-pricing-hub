@@ -1,0 +1,25 @@
+{
+ "_about": "Calculator text and settings for the India price lists: currencies shown, number format, home countries at the top of the country list, and the region notes (q1 = question 1 note, q8 = add-ons note, rn = rate-currency note). Prices are not here: they are in kb/pricing/india.md.",
+ "lists": {
+  "india": {
+   "planSymbol": "₹",
+   "defaultOutCcy": "INR",
+   "currencies": [
+    {
+     "country": "India",
+     "ccy": "INR"
+    }
+   ],
+   "locales": {
+    "en": "en-US"
+   },
+   "homeIsos": [
+    "IN"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Indian billing in rupees. Growth, Pro and Business each have their own INR rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnInr\">Plan prices and per-message rates are both in INR, so no conversion is involved. The one exception is the Shopify integration, billed in USD at $4.99 a month and converted at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {}
+  }
+ }
+}

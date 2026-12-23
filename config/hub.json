@@ -1,0 +1,59 @@
+{
+  "_about": "Hub settings. Change the tracker URL or token here only; nothing else needs to change.",
+  "version": "2026-12-23.3",
+  "checked": "23 Dec 2026",
+  "tracker": {
+    "endpoint": "https://script.google.com/macros/s/AKfycbys-k96JKj_wyRQEcRs4L9yphe9RIQ1qqof5U9ZVSGgylYOcz0vLHmxNe3YBt6XQLyz/exec",
+    "token": "wati-pricing-hub-2026"
+  },
+  "languages": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "es",
+      "name": "Español"
+    },
+    {
+      "code": "pt",
+      "name": "Português"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch"
+    },
+    {
+      "code": "fr",
+      "name": "Français"
+    },
+    {
+      "code": "zh-Hans",
+      "name": "简体中文"
+    },
+    {
+      "code": "zh-Hant",
+      "name": "繁體中文"
+    },
+    {
+      "code": "ms",
+      "name": "Bahasa Melayu"
+    },
+    {
+      "code": "id",
+      "name": "Bahasa Indonesia"
+    }
+  ],
+  "geo": {
+    "_about": "Where a visitor's country opens. Otherwise the price list with the fewest home countries that includes the country wins, ties going to the earlier list in kb/pricing/.",
+    "overrides": {
+      "SA": "sar",
+      "AE": "aed"
+    },
+    "fallback": "row-east"
+  },
+  "footer": {
+    "public": "List prices before discounts and taxes. Help articles at support.wati.io.",
+    "internal": "Sources: rate card sheet (17 Dec, re-read 23 Dec 2026), Chargebee item prices (23 Dec 2026), #product-updates-gtm, #pricing_updates_gtm (SAR and AED, 16 Dec). The calculators are internal: don't share the hub link with prospects."
+  }
+}

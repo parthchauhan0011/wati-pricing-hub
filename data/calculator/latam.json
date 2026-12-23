@@ -1,0 +1,259 @@
+{
+ "_about": "Calculator text and settings for the LATAM price lists: currencies shown, number format, home countries at the top of the country list, and the region notes (q1 = question 1 note, q8 = add-ons note, rn = rate-currency note). Prices are not here: they are in kb/pricing/latam.md.",
+ "lists": {
+  "latam": {
+   "planSymbol": "$",
+   "defaultOutCcy": "USD",
+   "currencies": [
+    {
+     "country": "Mexico",
+     "ccy": "MXN"
+    },
+    {
+     "country": "Colombia",
+     "ccy": "COP"
+    },
+    {
+     "country": "Argentina",
+     "ccy": "ARS"
+    },
+    {
+     "country": "Peru",
+     "ccy": "PEN"
+    },
+    {
+     "country": "Venezuela",
+     "ccy": "VES"
+    },
+    {
+     "country": "Chile",
+     "ccy": "CLP"
+    },
+    {
+     "country": "Ecuador",
+     "ccy": "USD"
+    },
+    {
+     "country": "Guatemala",
+     "ccy": "GTQ"
+    },
+    {
+     "country": "Bolivia",
+     "ccy": "BOB"
+    },
+    {
+     "country": "Haiti",
+     "ccy": "HTG"
+    },
+    {
+     "country": "Dominican Republic",
+     "ccy": "DOP"
+    },
+    {
+     "country": "Cuba",
+     "ccy": "CUP"
+    },
+    {
+     "country": "Honduras",
+     "ccy": "HNL"
+    },
+    {
+     "country": "Nicaragua",
+     "ccy": "NIO"
+    },
+    {
+     "country": "Paraguay",
+     "ccy": "PYG"
+    },
+    {
+     "country": "El Salvador",
+     "ccy": "USD"
+    },
+    {
+     "country": "Costa Rica",
+     "ccy": "CRC"
+    },
+    {
+     "country": "Panama",
+     "ccy": "PAB"
+    },
+    {
+     "country": "Uruguay",
+     "ccy": "UYU"
+    },
+    {
+     "country": "Jamaica",
+     "ccy": "JMD"
+    },
+    {
+     "country": "Trinidad and Tobago",
+     "ccy": "TTD"
+    },
+    {
+     "country": "Guyana",
+     "ccy": "GYD"
+    },
+    {
+     "country": "Suriname",
+     "ccy": "SRD"
+    },
+    {
+     "country": "Bahamas",
+     "ccy": "BSD"
+    },
+    {
+     "country": "Belize",
+     "ccy": "BZD"
+    },
+    {
+     "country": "Barbados",
+     "ccy": "BBD"
+    },
+    {
+     "country": "Saint Lucia",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Grenada",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Saint Vincent and the Grenadines",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Antigua and Barbuda",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Dominica",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Saint Kitts and Nevis",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Brazil",
+     "ccy": "BRL"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "es": "es-419",
+    "pt": "pt-BR"
+   },
+   "homeIsos": [
+    "AG",
+    "AR",
+    "BS",
+    "BB",
+    "BZ",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "DM",
+    "DO",
+    "EC",
+    "SV",
+    "GD",
+    "GT",
+    "GY",
+    "HT",
+    "HN",
+    "JM",
+    "MX",
+    "NI",
+    "PA",
+    "PY",
+    "PE",
+    "KN",
+    "LC",
+    "VC",
+    "SR",
+    "TT",
+    "UY",
+    "VE"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Latin American billing in US dollars, on the MAC bundle plans. Uses the LATAM usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n10\">Prices straight from this region's rate card. Per-user add-ons sell in packs of ten, so 12 operators bill as 20.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {
+    "es": "Facturación latinoamericana en dólares, según la lista MAC 2026. Usa la tarifa LATAM.",
+    "pt": "Cobrança latino-americana em dólares, pela lista MAC 2026. Usa a tabela LATAM."
+   }
+  },
+  "brazil": {
+   "planSymbol": "R$",
+   "defaultOutCcy": "BRL",
+   "currencies": [
+    {
+     "country": "Brazil",
+     "ccy": "BRL"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "pt": "pt-BR"
+   },
+   "homeIsos": [
+    "BR"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Brazilian billing in Brazilian reais, on the MAC bundle plans. Uses the LATAM usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n10\">Prices straight from this region's rate card. Per-user add-ons sell in packs of ten, so 12 operators bill as 20.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {
+    "pt": "Cobrança no Brasil em reais, pela lista MAC 2026. Usa a tabela LATAM."
+   }
+  },
+  "mexico": {
+   "planSymbol": "Mex$",
+   "defaultOutCcy": "MXN",
+   "currencies": [
+    {
+     "country": "Mexico",
+     "ccy": "MXN"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "es": "es-MX"
+   },
+   "homeIsos": [
+    "MX"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Mexican billing in Mexican pesos, on the MAC bundle plans. Uses the LATAM usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n10\">Prices straight from this region's rate card. Per-user add-ons sell in packs of ten, so 12 operators bill as 20.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {
+    "es": "Facturación mexicana en pesos. Usa la tarifa LATAM."
+   }
+  },
+  "colombia": {
+   "planSymbol": "COP ",
+   "defaultOutCcy": "COP",
+   "currencies": [
+    {
+     "country": "Colombia",
+     "ccy": "COP"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "es": "es-CO"
+   },
+   "homeIsos": [
+    "CO"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Colombian billing in Colombian pesos, on the MAC bundle plans. Uses the LATAM usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n10\">Prices straight from this region's rate card. Per-user add-ons sell in packs of ten, so 12 operators bill as 20.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {
+    "es": "Facturación colombiana en pesos. Usa la tarifa LATAM."
+   }
+  }
+ }
+}

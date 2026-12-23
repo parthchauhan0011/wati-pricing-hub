@@ -1,0 +1,230 @@
+{
+ "_about": "Calculator text and settings for the Middle East price lists: currencies shown, number format, home countries at the top of the country list, and the region notes (q1 = question 1 note, q8 = add-ons note, rn = rate-currency note). Prices are not here: they are in kb/pricing/me.md.",
+ "lists": {
+  "middle-east": {
+   "planSymbol": "$",
+   "defaultOutCcy": "USD",
+   "currencies": [
+    {
+     "country": "Bahrain",
+     "ccy": "BHD"
+    },
+    {
+     "country": "Egypt",
+     "ccy": "EGP"
+    },
+    {
+     "country": "Iran",
+     "ccy": "IRR"
+    },
+    {
+     "country": "Iraq",
+     "ccy": "IQD"
+    },
+    {
+     "country": "Israel",
+     "ccy": "ILS"
+    },
+    {
+     "country": "Jordan",
+     "ccy": "JOD"
+    },
+    {
+     "country": "Kuwait",
+     "ccy": "KWD"
+    },
+    {
+     "country": "Oman",
+     "ccy": "OMR"
+    },
+    {
+     "country": "Qatar",
+     "ccy": "QAR"
+    },
+    {
+     "country": "Saudi Arabia",
+     "ccy": "SAR"
+    },
+    {
+     "country": "Turkey",
+     "ccy": "TRY"
+    },
+    {
+     "country": "United Arab Emirates",
+     "ccy": "AED"
+    }
+   ],
+   "locales": {
+    "en": "en-US"
+   },
+   "homeIsos": [
+    "BH",
+    "EG",
+    "IR",
+    "IQ",
+    "IL",
+    "JO",
+    "KW",
+    "OM",
+    "QA",
+    "SA",
+    "TR",
+    "AE"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Middle East billing in US dollars. Uses the Middle East usage rate card. New customers in Saudi Arabia and the UAE are billed in SAR or AED: use those price lists. Lebanon and Syria bill as ROW East.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {}
+  },
+  "sar": {
+   "planSymbol": "SAR ",
+   "defaultOutCcy": "SAR",
+   "currencies": [
+    {
+     "country": "Saudi Arabia",
+     "ccy": "SAR"
+    },
+    {
+     "country": "Bahrain",
+     "ccy": "BHD"
+    },
+    {
+     "country": "Egypt",
+     "ccy": "EGP"
+    },
+    {
+     "country": "Iran",
+     "ccy": "IRR"
+    },
+    {
+     "country": "Iraq",
+     "ccy": "IQD"
+    },
+    {
+     "country": "Israel",
+     "ccy": "ILS"
+    },
+    {
+     "country": "Jordan",
+     "ccy": "JOD"
+    },
+    {
+     "country": "Kuwait",
+     "ccy": "KWD"
+    },
+    {
+     "country": "Oman",
+     "ccy": "OMR"
+    },
+    {
+     "country": "Qatar",
+     "ccy": "QAR"
+    },
+    {
+     "country": "Turkey",
+     "ccy": "TRY"
+    },
+    {
+     "country": "United Arab Emirates",
+     "ccy": "AED"
+    }
+   ],
+   "locales": {
+    "en": "en-US"
+   },
+   "homeIsos": [
+    "BH",
+    "EG",
+    "IR",
+    "IQ",
+    "IL",
+    "JO",
+    "KW",
+    "OM",
+    "QA",
+    "SA",
+    "TR",
+    "AE"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Saudi Arabia billing in Saudi riyals (SAR) for new customers (launched 16 Dec 2026; existing customers stay on USD). Messages bill from the USD wallet on the Middle East rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {}
+  },
+  "aed": {
+   "planSymbol": "AED ",
+   "defaultOutCcy": "AED",
+   "currencies": [
+    {
+     "country": "United Arab Emirates",
+     "ccy": "AED"
+    },
+    {
+     "country": "Bahrain",
+     "ccy": "BHD"
+    },
+    {
+     "country": "Egypt",
+     "ccy": "EGP"
+    },
+    {
+     "country": "Iran",
+     "ccy": "IRR"
+    },
+    {
+     "country": "Iraq",
+     "ccy": "IQD"
+    },
+    {
+     "country": "Israel",
+     "ccy": "ILS"
+    },
+    {
+     "country": "Jordan",
+     "ccy": "JOD"
+    },
+    {
+     "country": "Kuwait",
+     "ccy": "KWD"
+    },
+    {
+     "country": "Oman",
+     "ccy": "OMR"
+    },
+    {
+     "country": "Qatar",
+     "ccy": "QAR"
+    },
+    {
+     "country": "Saudi Arabia",
+     "ccy": "SAR"
+    },
+    {
+     "country": "Turkey",
+     "ccy": "TRY"
+    }
+   ],
+   "locales": {
+    "en": "en-US"
+   },
+   "homeIsos": [
+    "BH",
+    "EG",
+    "IR",
+    "IQ",
+    "IL",
+    "JO",
+    "KW",
+    "OM",
+    "QA",
+    "SA",
+    "TR",
+    "AE"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">UAE billing in UAE dirhams (AED) for new customers (launched 16 Dec 2026; existing customers stay on USD). Messages bill from the USD wallet on the Middle East rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {}
+  }
+ }
+}

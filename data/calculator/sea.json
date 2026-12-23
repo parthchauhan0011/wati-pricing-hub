@@ -1,0 +1,76 @@
+{
+ "_about": "Calculator text and settings for the SEA price lists: currencies shown, number format, home countries at the top of the country list, and the region notes (q1 = question 1 note, q8 = add-ons note, rn = rate-currency note). Prices are not here: they are in kb/pricing/sea.md.",
+ "lists": {
+  "singapore": {
+   "planSymbol": "S$",
+   "defaultOutCcy": "SGD",
+   "currencies": [
+    {
+     "country": "Singapore",
+     "ccy": "SGD"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "zh-Hans": "zh-Hans",
+    "ms": "ms"
+   },
+   "homeIsos": [
+    "SG"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Singapore billing in Singapore dollars. Uses the Greater China usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcSame\">On this rate card service messages are charged at the utility rate.</span></li>",
+   "regionNote": {
+    "zh-Hans": "新加坡以新元计费，采用大中华区用量费率卡。",
+    "ms": "Pengebilan Singapura dalam dolar Singapura. Menggunakan kad kadar penggunaan Greater China."
+   }
+  },
+  "malaysia": {
+   "planSymbol": "RM",
+   "defaultOutCcy": "MYR",
+   "currencies": [
+    {
+     "country": "Malaysia",
+     "ccy": "MYR"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "ms": "ms"
+   },
+   "homeIsos": [
+    "MY"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Malaysian billing in ringgit. Uses the Greater China usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcSame\">On this rate card service messages are charged at the utility rate.</span></li>",
+   "regionNote": {
+    "ms": "Pengebilan Malaysia dalam ringgit. Menggunakan kad kadar penggunaan Greater China."
+   }
+  },
+  "indonesia": {
+   "planSymbol": "Rp",
+   "defaultOutCcy": "IDR",
+   "currencies": [
+    {
+     "country": "Indonesia",
+     "ccy": "IDR"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "id": "id"
+   },
+   "homeIsos": [
+    "ID"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Indonesian billing in rupiah. Uses the Greater China usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcSame\">On this rate card service messages are charged at the utility rate.</span></li>",
+   "regionNote": {
+    "id": "Penagihan Indonesia dalam rupiah. Memakai kartu tarif penggunaan Greater China."
+   }
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "_about": "Calculator text and settings for the GCR price lists: currencies shown, number format, home countries at the top of the country list, and the region notes (q1 = question 1 note, q8 = add-ons note, rn = rate-currency note). Prices are not here: they are in kb/pricing/gcr.md.",
+ "lists": {
+  "hongkong": {
+   "planSymbol": "HK$",
+   "defaultOutCcy": "HKD",
+   "currencies": [
+    {
+     "country": "Hong Kong",
+     "ccy": "HKD"
+    },
+    {
+     "country": "Macau",
+     "ccy": "MOP"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "zh-Hant": "zh-Hant"
+   },
+   "homeIsos": [
+    "HK",
+    "MO"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Hong Kong billing in Hong Kong dollars. Uses the Greater China usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcSame\">On this rate card service messages are charged at the utility rate.</span></li>",
+   "regionNote": {
+    "zh-Hant": "香港以港元計費，採用大中華區用量費率卡。"
+   }
+  },
+  "china": {
+   "planSymbol": "$",
+   "defaultOutCcy": "CNY",
+   "currencies": [
+    {
+     "country": "China",
+     "ccy": "CNY"
+    },
+    {
+     "country": "Macau",
+     "ccy": "MOP"
+    }
+   ],
+   "locales": {
+    "en": "en-US",
+    "zh-Hans": "zh-Hans"
+   },
+   "homeIsos": [
+    "CN",
+    "MO"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Mainland China billing in US dollars. Uses the Greater China usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcSame\">On this rate card service messages are charged at the utility rate.</span></li>",
+   "regionNote": {
+    "zh-Hans": "中国内地以美元计费，采用大中华区用量费率卡。"
+   }
+  }
+ }
+}

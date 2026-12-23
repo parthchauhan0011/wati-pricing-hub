@@ -1,0 +1,930 @@
+{
+ "_about": "Calculator text and settings for the ROW East price lists: currencies shown, number format, home countries at the top of the country list, and the region notes (q1 = question 1 note, q8 = add-ons note, rn = rate-currency note). Prices are not here: they are in kb/pricing/row.md.",
+ "lists": {
+  "row-east": {
+   "planSymbol": "$",
+   "defaultOutCcy": "USD",
+   "currencies": [
+    {
+     "country": "Afghanistan",
+     "ccy": "AFN"
+    },
+    {
+     "country": "Albania",
+     "ccy": "ALL"
+    },
+    {
+     "country": "Algeria",
+     "ccy": "DZD"
+    },
+    {
+     "country": "American Samoa",
+     "ccy": "USD"
+    },
+    {
+     "country": "Andorra",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Angola",
+     "ccy": "AOA"
+    },
+    {
+     "country": "Anguilla",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Antarctica",
+     "ccy": "USD"
+    },
+    {
+     "country": "Antigua and Barbuda",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Argentina",
+     "ccy": "ARS"
+    },
+    {
+     "country": "Armenia",
+     "ccy": "AMD"
+    },
+    {
+     "country": "Aruba",
+     "ccy": "AWG"
+    },
+    {
+     "country": "Azerbaijan",
+     "ccy": "AZN"
+    },
+    {
+     "country": "Bahamas",
+     "ccy": "BSD"
+    },
+    {
+     "country": "Bangladesh",
+     "ccy": "BDT"
+    },
+    {
+     "country": "Barbados",
+     "ccy": "BBD"
+    },
+    {
+     "country": "Belize",
+     "ccy": "BZD"
+    },
+    {
+     "country": "Benin",
+     "ccy": "XOF"
+    },
+    {
+     "country": "Bermuda",
+     "ccy": "BMD"
+    },
+    {
+     "country": "Bhutan",
+     "ccy": "BTN"
+    },
+    {
+     "country": "Bolivia",
+     "ccy": "BOB"
+    },
+    {
+     "country": "Botswana",
+     "ccy": "BWP"
+    },
+    {
+     "country": "Brazil",
+     "ccy": "BRL"
+    },
+    {
+     "country": "British Indian Ocean Territory",
+     "ccy": "USD"
+    },
+    {
+     "country": "British Virgin Islands",
+     "ccy": "USD"
+    },
+    {
+     "country": "Brunei Darussalam",
+     "ccy": "BND"
+    },
+    {
+     "country": "Burkina Faso",
+     "ccy": "XOF"
+    },
+    {
+     "country": "Burundi",
+     "ccy": "BIF"
+    },
+    {
+     "country": "Cabo Verde",
+     "ccy": "CVE"
+    },
+    {
+     "country": "Cambodia",
+     "ccy": "KHR"
+    },
+    {
+     "country": "Cameroon",
+     "ccy": "XAF"
+    },
+    {
+     "country": "Cayman Islands",
+     "ccy": "KYD"
+    },
+    {
+     "country": "Central African Republic",
+     "ccy": "XAF"
+    },
+    {
+     "country": "Chad",
+     "ccy": "XAF"
+    },
+    {
+     "country": "Chile",
+     "ccy": "CLP"
+    },
+    {
+     "country": "China",
+     "ccy": "CNY"
+    },
+    {
+     "country": "Christmas Island",
+     "ccy": "AUD"
+    },
+    {
+     "country": "Cocos Islands",
+     "ccy": "AUD"
+    },
+    {
+     "country": "Colombia",
+     "ccy": "COP"
+    },
+    {
+     "country": "Comoros",
+     "ccy": "KMF"
+    },
+    {
+     "country": "Congo",
+     "ccy": "XAF"
+    },
+    {
+     "country": "Cook Islands",
+     "ccy": "NZD"
+    },
+    {
+     "country": "Costa Rica",
+     "ccy": "CRC"
+    },
+    {
+     "country": "Cuba",
+     "ccy": "CUP"
+    },
+    {
+     "country": "Curacao",
+     "ccy": "XCG"
+    },
+    {
+     "country": "Democratic Republic of the Congo",
+     "ccy": "CDF"
+    },
+    {
+     "country": "Djibouti",
+     "ccy": "DJF"
+    },
+    {
+     "country": "Dominica",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Dominican Republic",
+     "ccy": "DOP"
+    },
+    {
+     "country": "Ecuador",
+     "ccy": "USD"
+    },
+    {
+     "country": "El Salvador",
+     "ccy": "USD"
+    },
+    {
+     "country": "Equatorial Guinea",
+     "ccy": "XAF"
+    },
+    {
+     "country": "Eritrea",
+     "ccy": "ERN"
+    },
+    {
+     "country": "Eswatini",
+     "ccy": "SZL"
+    },
+    {
+     "country": "Ethiopia",
+     "ccy": "ETB"
+    },
+    {
+     "country": "Falkland Islands",
+     "ccy": "FKP"
+    },
+    {
+     "country": "Faroe Islands",
+     "ccy": "DKK"
+    },
+    {
+     "country": "Fiji",
+     "ccy": "FJD"
+    },
+    {
+     "country": "French Polynesia",
+     "ccy": "XPF"
+    },
+    {
+     "country": "Gabon",
+     "ccy": "XAF"
+    },
+    {
+     "country": "Gambia",
+     "ccy": "GMD"
+    },
+    {
+     "country": "Ghana",
+     "ccy": "GHS"
+    },
+    {
+     "country": "Gibraltar",
+     "ccy": "GIP"
+    },
+    {
+     "country": "Greenland",
+     "ccy": "DKK"
+    },
+    {
+     "country": "Grenada",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Guam",
+     "ccy": "USD"
+    },
+    {
+     "country": "Guatemala",
+     "ccy": "GTQ"
+    },
+    {
+     "country": "Guernsey",
+     "ccy": "GGP"
+    },
+    {
+     "country": "Guinea",
+     "ccy": "GNF"
+    },
+    {
+     "country": "Guinea-Bissau",
+     "ccy": "XOF"
+    },
+    {
+     "country": "Guyana",
+     "ccy": "GYD"
+    },
+    {
+     "country": "Haiti",
+     "ccy": "HTG"
+    },
+    {
+     "country": "Honduras",
+     "ccy": "HNL"
+    },
+    {
+     "country": "Hong Kong",
+     "ccy": "HKD"
+    },
+    {
+     "country": "India",
+     "ccy": "INR"
+    },
+    {
+     "country": "Indonesia",
+     "ccy": "IDR"
+    },
+    {
+     "country": "Isle of Man",
+     "ccy": "IMP"
+    },
+    {
+     "country": "Ivory Coast",
+     "ccy": "XOF"
+    },
+    {
+     "country": "Jamaica",
+     "ccy": "JMD"
+    },
+    {
+     "country": "Japan",
+     "ccy": "JPY"
+    },
+    {
+     "country": "Jersey",
+     "ccy": "JEP"
+    },
+    {
+     "country": "Kazakhstan",
+     "ccy": "KZT"
+    },
+    {
+     "country": "Kenya",
+     "ccy": "KES"
+    },
+    {
+     "country": "Kiribati",
+     "ccy": "AUD"
+    },
+    {
+     "country": "Kyrgyzstan",
+     "ccy": "KGS"
+    },
+    {
+     "country": "Lao PDR",
+     "ccy": "LAK"
+    },
+    {
+     "country": "Lebanon",
+     "ccy": "LBP"
+    },
+    {
+     "country": "Lesotho",
+     "ccy": "LSL"
+    },
+    {
+     "country": "Liberia",
+     "ccy": "LRD"
+    },
+    {
+     "country": "Libya",
+     "ccy": "LYD"
+    },
+    {
+     "country": "Macau",
+     "ccy": "MOP"
+    },
+    {
+     "country": "Madagascar",
+     "ccy": "MGA"
+    },
+    {
+     "country": "Malawi",
+     "ccy": "MWK"
+    },
+    {
+     "country": "Malaysia",
+     "ccy": "MYR"
+    },
+    {
+     "country": "Maldives",
+     "ccy": "MVR"
+    },
+    {
+     "country": "Mali",
+     "ccy": "XOF"
+    },
+    {
+     "country": "Marshall Islands",
+     "ccy": "USD"
+    },
+    {
+     "country": "Mauritania",
+     "ccy": "MRU"
+    },
+    {
+     "country": "Mauritius",
+     "ccy": "MUR"
+    },
+    {
+     "country": "Mayotte",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Mexico",
+     "ccy": "MXN"
+    },
+    {
+     "country": "Micronesia",
+     "ccy": "USD"
+    },
+    {
+     "country": "Moldova",
+     "ccy": "MDL"
+    },
+    {
+     "country": "Mongolia",
+     "ccy": "MNT"
+    },
+    {
+     "country": "Montserrat",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Morocco",
+     "ccy": "MAD"
+    },
+    {
+     "country": "Mozambique",
+     "ccy": "MZN"
+    },
+    {
+     "country": "Myanmar",
+     "ccy": "MMK"
+    },
+    {
+     "country": "Namibia",
+     "ccy": "NAD"
+    },
+    {
+     "country": "Nauru",
+     "ccy": "AUD"
+    },
+    {
+     "country": "Nepal",
+     "ccy": "NPR"
+    },
+    {
+     "country": "Netherlands Antilles",
+     "ccy": "ANG"
+    },
+    {
+     "country": "New Caledonia",
+     "ccy": "XPF"
+    },
+    {
+     "country": "New Zealand",
+     "ccy": "NZD"
+    },
+    {
+     "country": "Nicaragua",
+     "ccy": "NIO"
+    },
+    {
+     "country": "Niger",
+     "ccy": "XOF"
+    },
+    {
+     "country": "Nigeria",
+     "ccy": "NGN"
+    },
+    {
+     "country": "Niue",
+     "ccy": "NZD"
+    },
+    {
+     "country": "North Korea",
+     "ccy": "KPW"
+    },
+    {
+     "country": "Northern Mariana Islands",
+     "ccy": "USD"
+    },
+    {
+     "country": "Pakistan",
+     "ccy": "PKR"
+    },
+    {
+     "country": "Palau",
+     "ccy": "USD"
+    },
+    {
+     "country": "Palestine",
+     "ccy": "ILS"
+    },
+    {
+     "country": "Panama",
+     "ccy": "USD"
+    },
+    {
+     "country": "Papua New Guinea",
+     "ccy": "PGK"
+    },
+    {
+     "country": "Paraguay",
+     "ccy": "PYG"
+    },
+    {
+     "country": "Peru",
+     "ccy": "PEN"
+    },
+    {
+     "country": "Philippines",
+     "ccy": "PHP"
+    },
+    {
+     "country": "Pitcairn",
+     "ccy": "NZD"
+    },
+    {
+     "country": "Puerto Rico",
+     "ccy": "USD"
+    },
+    {
+     "country": "Reunion",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Russia",
+     "ccy": "RUB"
+    },
+    {
+     "country": "Rwanda",
+     "ccy": "RWF"
+    },
+    {
+     "country": "Saint Barthelemy",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Saint Helena",
+     "ccy": "SHP"
+    },
+    {
+     "country": "Saint Kitts and Nevis",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Saint Lucia",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Saint Martin",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Saint Pierre and Miquelon",
+     "ccy": "EUR"
+    },
+    {
+     "country": "Saint Vincent and the Grenadines",
+     "ccy": "XCD"
+    },
+    {
+     "country": "Samoa",
+     "ccy": "WST"
+    },
+    {
+     "country": "Senegal",
+     "ccy": "XOF"
+    },
+    {
+     "country": "Seychelles",
+     "ccy": "SCR"
+    },
+    {
+     "country": "Sierra Leone",
+     "ccy": "SLE"
+    },
+    {
+     "country": "Singapore",
+     "ccy": "SGD"
+    },
+    {
+     "country": "Sint Maarten",
+     "ccy": "XCG"
+    },
+    {
+     "country": "Solomon Islands",
+     "ccy": "SBD"
+    },
+    {
+     "country": "Somalia",
+     "ccy": "SOS"
+    },
+    {
+     "country": "South Korea",
+     "ccy": "KRW"
+    },
+    {
+     "country": "South Sudan",
+     "ccy": "SSP"
+    },
+    {
+     "country": "Sri Lanka",
+     "ccy": "LKR"
+    },
+    {
+     "country": "Sudan",
+     "ccy": "SDG"
+    },
+    {
+     "country": "Suriname",
+     "ccy": "SRD"
+    },
+    {
+     "country": "Svalbard and Jan Mayen",
+     "ccy": "NOK"
+    },
+    {
+     "country": "Syria",
+     "ccy": "SYP"
+    },
+    {
+     "country": "São Tomé and Príncipe",
+     "ccy": "STN"
+    },
+    {
+     "country": "Taiwan",
+     "ccy": "TWD"
+    },
+    {
+     "country": "Tajikistan",
+     "ccy": "TJS"
+    },
+    {
+     "country": "Tanzania",
+     "ccy": "TZS"
+    },
+    {
+     "country": "Thailand",
+     "ccy": "THB"
+    },
+    {
+     "country": "Timor-Leste",
+     "ccy": "USD"
+    },
+    {
+     "country": "Togo",
+     "ccy": "XOF"
+    },
+    {
+     "country": "Tokelau",
+     "ccy": "NZD"
+    },
+    {
+     "country": "Tonga",
+     "ccy": "TOP"
+    },
+    {
+     "country": "Trinidad and Tobago",
+     "ccy": "TTD"
+    },
+    {
+     "country": "Tunisia",
+     "ccy": "TND"
+    },
+    {
+     "country": "Turkmenistan",
+     "ccy": "TMT"
+    },
+    {
+     "country": "Turks and Caicos Islands",
+     "ccy": "USD"
+    },
+    {
+     "country": "Tuvalu",
+     "ccy": "AUD"
+    },
+    {
+     "country": "U.S. Virgin Islands",
+     "ccy": "USD"
+    },
+    {
+     "country": "Uganda",
+     "ccy": "UGX"
+    },
+    {
+     "country": "Ukraine",
+     "ccy": "UAH"
+    },
+    {
+     "country": "Uruguay",
+     "ccy": "UYU"
+    },
+    {
+     "country": "Uzbekistan",
+     "ccy": "UZS"
+    },
+    {
+     "country": "Vanuatu",
+     "ccy": "VUV"
+    },
+    {
+     "country": "Venezuela",
+     "ccy": "VES"
+    },
+    {
+     "country": "Vietnam",
+     "ccy": "VND"
+    },
+    {
+     "country": "Wallis and Futuna",
+     "ccy": "XPF"
+    },
+    {
+     "country": "Western Sahara",
+     "ccy": "MAD"
+    },
+    {
+     "country": "Yemen",
+     "ccy": "YER"
+    },
+    {
+     "country": "Zambia",
+     "ccy": "ZMW"
+    },
+    {
+     "country": "Zimbabwe",
+     "ccy": "ZWG"
+    }
+   ],
+   "locales": {
+    "en": "en-US"
+   },
+   "homeIsos": [
+    "AF",
+    "AL",
+    "DZ",
+    "AS",
+    "AD",
+    "AO",
+    "AI",
+    "AQ",
+    "AG",
+    "AR",
+    "AM",
+    "AW",
+    "AZ",
+    "BS",
+    "BD",
+    "BB",
+    "BZ",
+    "BJ",
+    "BM",
+    "BT",
+    "BO",
+    "BW",
+    "BR",
+    "IO",
+    "VG",
+    "BN",
+    "BF",
+    "BI",
+    "KH",
+    "CM",
+    "CV",
+    "KY",
+    "CF",
+    "TD",
+    "CL",
+    "CN",
+    "CX",
+    "CC",
+    "CO",
+    "KM",
+    "CK",
+    "CR",
+    "CU",
+    "CW",
+    "CD",
+    "DJ",
+    "DM",
+    "DO",
+    "TL",
+    "EC",
+    "SV",
+    "GQ",
+    "ER",
+    "ET",
+    "FK",
+    "FO",
+    "FJ",
+    "PF",
+    "GA",
+    "GM",
+    "GH",
+    "GI",
+    "GL",
+    "GD",
+    "GU",
+    "GT",
+    "GG",
+    "GN",
+    "GW",
+    "GY",
+    "HT",
+    "HN",
+    "HK",
+    "IN",
+    "ID",
+    "IM",
+    "CI",
+    "JM",
+    "JP",
+    "JE",
+    "KZ",
+    "KE",
+    "KI",
+    "KG",
+    "LA",
+    "LB",
+    "LS",
+    "LR",
+    "LY",
+    "MO",
+    "MG",
+    "MW",
+    "MY",
+    "MV",
+    "ML",
+    "MH",
+    "MR",
+    "MU",
+    "YT",
+    "MX",
+    "FM",
+    "MD",
+    "MN",
+    "MS",
+    "MA",
+    "MZ",
+    "MM",
+    "NA",
+    "NR",
+    "NP",
+    "AN",
+    "NC",
+    "NZ",
+    "NI",
+    "NE",
+    "NG",
+    "NU",
+    "KP",
+    "MP",
+    "PK",
+    "PW",
+    "PS",
+    "PA",
+    "PG",
+    "PY",
+    "PE",
+    "PH",
+    "PN",
+    "PR",
+    "CG",
+    "RE",
+    "RU",
+    "RW",
+    "BL",
+    "SH",
+    "KN",
+    "LC",
+    "MF",
+    "PM",
+    "VC",
+    "WS",
+    "ST",
+    "SN",
+    "SC",
+    "SL",
+    "SG",
+    "SX",
+    "SB",
+    "SO",
+    "KR",
+    "SS",
+    "LK",
+    "SD",
+    "SR",
+    "SJ",
+    "SZ",
+    "SY",
+    "TW",
+    "TJ",
+    "TZ",
+    "TH",
+    "TG",
+    "TK",
+    "TO",
+    "TT",
+    "TN",
+    "TM",
+    "TC",
+    "TV",
+    "VI",
+    "UG",
+    "UA",
+    "UY",
+    "UZ",
+    "VU",
+    "VE",
+    "VN",
+    "WF",
+    "EH",
+    "YE",
+    "ZM",
+    "ZW"
+   ],
+   "q1": "<p class=\"q-note\"><span data-i18n=\"q1note\">WhatsApp charges on the country your customer's number belongs to, not where your business is. Rates move a long way between markets, so start here.</span> <span data-i18n=\"regionNote\">Africa, South-East Asia, CIS and the Levant. Uses the USD East usage rate card.</span></p>",
+   "q8": "<p class=\"q-note\" data-i18n=\"q8n\">Prices straight from this region's rate card. Per-user add-ons sell in packs of five, so 8 operators bill as 10.</p>",
+   "rn": "<li><span data-i18n=\"rnUsd\">Message rates are quoted in USD on the rate card. Where the plan is billed in another currency, the two are converted into the currency picked at the top of the quote panel, at today's rate.</span> <span data-i18n=\"svcLower\">Service messages have their own per-country rate, lower than the utility rate.</span></li>",
+   "regionNote": {}
+  }
+ }
+}
