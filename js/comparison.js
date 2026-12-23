@@ -43,9 +43,20 @@ function TICKH() { return '<span class="yes" role="img" aria-label="Included">' 
 function CROSSH() { return '<span class="no" role="img" aria-label="Not available">' + CROSS + '</span>'; }
 var TAGS = { new: ["tag--new", "New"], roll: ["tag--roll", "Rolling out"], beta: ["tag--beta", "Beta"], soon: ["tag--soon", "Soon"], check: ["tag--check", "Check"], region: ["tag--region", "Region only"] };
 function tagHtml(t) { return (t && TAGS[t]) ? ' <span class="tag ' + TAGS[t][0] + '">' + TAGS[t][1] + '</span>' : ""; }
+/* a help article only when kb/support-links.md names one: no search links that may find nothing */
+/* paid services (kb/journey.md, Chargebee prices) in the price list's currency, else USD */
+function servicePrices(keys, v) {
+  var J = window.JPRICES; if (!J) return "";
+  var bits = keys.map(function (k) {
+    var c = J.prices[v.ccy] && J.prices[v.ccy][k] !== undefined ? v.ccy : "USD", x = J.prices[c] && J.prices[c][k];
+    if (typeof x !== "number" || !J.label[k]) return null;
+    return J.label[k] + " " + (c === v.ccy ? money(x, v.sym) : "USD " + num(x)) + (J.unit[k] ? " " + J.unit[k] : "");
+  }).filter(Boolean);
+  return bits.length ? " In " + v.name + ": " + bits.join(" \u00b7 ") + "." : "";
+}
 function linkFor(name) {
   var s = LINKS[name];
-  if (!s) return { url: "https://support.wati.io/en/?q=" + encodeURIComponent(name.replace(/\(.*?\)/g, "").trim()), label: "Search help centre", search: true };
+  if (!s) return null;
   return { url: /^https?:/.test(s) ? s : s.charAt(0) === "@" ? "https://support.wati.io/en/" + s.slice(1) : KB + s, label: "Help article" };
 }
 function parseCell(v) {
@@ -182,7 +193,7 @@ var ROWS = {}; /* id -> resolved row, for answers */
 
 function trHtml(id, name, vals, note, tag, kw, strict, extraText, pendHtml, internal) {
   var differs = !(cellKey(vals[0]) === cellKey(vals[1]) && cellKey(vals[1]) === cellKey(vals[2]));
-  var L = (strict && !LINKS[name]) ? null : linkFor(name);
+  var L = linkFor(name);
   var text = [name, note, kw || "", extraText || ""].concat(vals).join(" ").toLowerCase();
   var h = '<tr' + (internal ? ' class="internal-only"' : '') + ' id="' + id + '" data-diff="' + (differs ? 1 : 0) + '" data-text="' + esc(text) + '"><td class="f"><span class="fn">' + esc(name) + '</span>' + tagHtml(tag);
   if (note) h += '<span class="fnote">' + esc(note) + '</span>';
@@ -471,7 +482,8 @@ function docsFor(tab, vid) {
     if (r.kind === "feature" ? r.tab !== tab : r.variant !== vid) return;
     out.push({ type: "row", id: id, row: r, name: toks(r.name).map(stem), aux: toks((r.note || "") + " " + (r.cat || "") + " " + (r.kind === "feature" ? "" : r.kind)).map(stem) });
   });
-  FAQ.forEach(function (f) { out.push({ type: "faq", faq: f, name: expand(toks(f.q.join(" "))), aux: expand(toks(f.kw)) }); });
+  FAQ.forEach(function (f) { out.push({ type: "faq", faq: f, name: expand(toks(f.q.join(" "))), aux: expand(toks(f.kw)),
+    asks: f.asksP || (f.asksP = f.q.map(function (x) { return parse(x).terms; })) }); });   // same parser as the question
   return out;
 }
 function score(P, docs) {
@@ -486,7 +498,19 @@ function score(P, docs) {
     });
     /* consecutive word pairs in the name are a strong signal */
     for (var i = 0; i < P.words.length - 1; i++) { var a = stem(P.words[i]), b = stem(P.words[i + 1]), k = d.name.indexOf(a); if (k !== -1 && d.name[k + 1] === b) s += 4; }
-    if (d.type === "faq") s *= 0.9;
+    if (d.type === "faq") {
+      s *= 0.9;
+      /* a question worded like one of the answer's own "ask" lines goes to that answer */
+      var best = 0;
+      (d.asks || []).forEach(function (a) {
+        var u = a.filter(function (t, i, arr) { return arr.indexOf(t) === i; });
+        if (!u.length) return;
+        var common = u.filter(function (t) { return terms.indexOf(t) !== -1; }).length;
+        var r = common / Math.max(u.length, terms.length);
+        if (r > best) best = r;
+      });
+      if (best >= 0.75) s += 14 * best;
+    }
     if (d.type === "row") {
       var k2 = d.row.kind;
       if (P.price && k2 === "addon") s *= 1.5;
@@ -613,6 +637,7 @@ function answer(q) {
       var f = top.faq, rows = (f.rows || []).map(function (n) { return findRowByName(n, tab, vid); }).filter(Boolean);
       var extra = "";
       if (f.addon) { var ad = null; Object.keys(ROWS).some(function (id) { var r = ROWS[id]; if (r.kind === "addon" && r.variant === vid && r.name.indexOf(f.addon) === 0) { ad = r; return true; } return false; }); if (ad) { rows.push(ad); extra = " Prices for " + v.name + " are below."; } }
+      if (f.prices) extra += servicePrices(f.prices, v);
       A = { text: f.a + extra, rows: rows, links: f.links, ctx: "Answer", go: rows[0] && rows[0].id, faq: f.id, internal: f.internal || "" };
     } else {
       var r = top.row, rows2 = [r], txt;
@@ -626,7 +651,7 @@ function answer(q) {
       } else txt = availabilityText(r, P, vid);
       var tl = tagLine(r); if (tl) txt += " " + tl;
       var L = linkFor(r.name);
-      A = { text: txt, rows: rows2, links: [[L.label, L.url]], ctx: (r.kind === "feature" ? r.cat : { price: "Plan prices", inc: "What each plan includes", addon: "Add-ons", rate: "Message rates" }[r.kind]), go: r.id };
+      A = { text: txt, rows: rows2, links: L ? [[L.label, L.url]] : [], ctx: (r.kind === "feature" ? r.cat : { price: "Plan prices", inc: "What each plan includes", addon: "Add-ons", rate: "Message rates" }[r.kind]), go: r.id };
     }
   }
   if (!A) A = { text: "I couldn't find that on this page. Try other words (for example \"segments\", \"webhooks\", \"BYOA price\"), or ask in #pre-sales-solutions-doubt-zone.", none: true, ctx: "No match" };
@@ -671,7 +696,7 @@ function runAsk() {
   /* The same question asked again in the same price list within 15 seconds is shown but not logged twice. */
   var key = A.vid + "|" + q.toLowerCase(), now = Date.now();
   if (!(lastLog.key === key && now - lastLog.t < 15000)) {
-    lastAskId = track("ask", A.tab, q, { variant: A.vid, section: A.section, q: q, a: A.text, m: A.matched, k: kind });
+    lastAskId = track("ask", A.tab, q, { variant: A.vid, section: A.section, q: q, a: A.text, k: kind });
     lastLog = { key: key, t: now };
   }
   var fb = panel.querySelector(".ans__fb"); if (fb) fb.dataset.ask = lastAskId || "";

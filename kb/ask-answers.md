@@ -163,7 +163,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - words: capi conversion conversions ctwa ads add on free pro tracking
 - addon: CTWA add-on
 - answer: The CTWA add-on (Conversions API, conversion tracking and ad insights) is free for every new Pro customer since 27 Oct 2026, in all regions. For an existing Pro customer, support can ask the tech team to switch it on. Growth can buy it; Business includes it.
-- link: [Click-to-WhatsApp ads](https://support.wati.io/en/?q=click%20to%20whatsapp%20ads)
+- link: [Click-to-WhatsApp ads](https://support.wati.io/en/collections/13040159-ctwa-click-to-whatsapp-ads)
 - rows: CTWA conversion tracking (Conversions API)
 
 ## api
@@ -375,4 +375,123 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: show prices in another currency
 - ask: how to use this page
 - words: switch region country currency calculator comparison hub navigation detected location
-- answer: Use the top bar to switch between Plan comparison and Calculator, the region row under it to change region, and the price list chips to pick a currency inside a region (for example SAR or AED under Middle East). Your detected location only sets the starting region; you can switch at any time. In a calculator, Show prices in changes the display currency without changing what Wati bills.
+- answer: Use the top bar to switch between Plan comparison, Calculator and Journey (the customer journey, work in progress), the region row under it to change region, and the price list chips to pick a currency inside a region (for example SAR or AED under Middle East). Your detected location only sets the starting region; you can switch at any time. In a calculator, Show prices in changes the display currency without changing what Wati bills.
+
+## rates
+- ask: which country rate applies
+- ask: message rate depends on country
+- ask: why is the rate different for another country
+- ask: rate for messages to customers in another country
+- ask: message rate per country
+- words: rate rates country recipient destination where customer number per message tier cheaper international
+- answer: WhatsApp charges each message by the recipient's country (the country code of the customer's number), not by where the business is. Rates move a lot between markets, so each region's rate card has a rate per country and category. Higher plans pay less per message: Business has the lowest rates. This page shows the default country; the calculator reprices the bill for any country.
+- link: [Service messages and click-to-WhatsApp ads pricing](https://support.wati.io/en/articles/16954666-whatsapp-business-platform-api-pricing-changes-service-messages-and-click-to-message-ads)
+- rows: Marketing ;; Utility ;; Authentication
+
+## categories
+- ask: what is a marketing message
+- ask: what is a utility message
+- ask: what is an authentication message
+- ask: difference between marketing and utility messages
+- ask: message categories
+- words: category categories marketing utility authentication otp transactional promotional template delivered
+- answer: WhatsApp bills each delivered template message by category, not per contact. Marketing: offers, launches, re-engagement and abandoned cart, the most expensive category. Utility: order, delivery, payment and appointment updates tied to a transaction already made. Authentication: one-time passwords and login codes. Service messages are the free-form replies sent inside the 24-hour window.
+- link: [Avoid utility templates being reclassified as marketing](https://support.wati.io/en/articles/15932488-best-practices-to-reduce-whatsapp-utility-to-marketing-template-reclassification)
+- rows: Marketing ;; Utility ;; Authentication
+
+## oct2026
+- ask: what changed on 1 october 2026
+- ask: are utility messages free in the 24 hour window
+- ask: service message pricing change
+- ask: utility template inside customer service window
+- words: october 2026 change changed utility window 24 hour billable new pricing
+- answer: Since 1 Oct 2026, service messages (free-form replies inside the 24-hour window) are billable per message after the first 1,000 a month per WhatsApp Business Account, and utility templates sent inside the 24-hour window are billable again. Inbound messages stay free, and so do conversations that start from a Click-to-WhatsApp ad.
+- link: [Service messages and click-to-WhatsApp ads pricing](https://support.wati.io/en/articles/16954666-whatsapp-business-platform-api-pricing-changes-service-messages-and-click-to-message-ads)
+- rows: Utility ;; Service (after the free 1,000)
+
+## broadcastcap
+- ask: growth broadcast limit
+- ask: how many broadcasts on growth
+- ask: is there a limit on campaign messages
+- ask: broadcast cap
+- words: broadcast broadcasts cap limit campaign campaigns 15000 growth month monthly
+- answer: Growth can send up to 15,000 broadcast messages a month, counted as marketing plus utility. Authentication messages go one to one by API and don't count. Pro and Business have no broadcast cap. The calculator checks this before it suggests Growth.
+- link: [Is there a limit to campaign messages](https://support.wati.io/en/articles/11463452-is-there-a-limit-to-campaign-messages)
+- rows: Broadcasts a month
+
+## bestfit
+- ask: how does the calculator pick a plan
+- ask: which plan is cheapest for us
+- ask: why does the calculator recommend business
+- ask: best fit plan
+- words: best fit recommend recommendation cheapest plan pick suggest calculator estimate why
+- answer: The calculator prices all three plans for the same requirements and picks the cheapest one that covers them: users, WhatsApp numbers, broadcasts, automation triggers, AI credits, Astra agents and add-ons. A cheaper plan isn't always the cheaper bill: Business has lower message rates, so at high volumes it can cost less than Pro. Pin a plan to quote a higher one; anything it can't cover is left out of the total and flagged.
+- rows: Monthly price ;; Annual price (per month)
+
+## seats
+- ask: how many users per plan
+- ask: extra user price
+- ask: can growth add more users
+- ask: add more seats
+- ask: how many logins
+- words: users user seats seat logins operators agents team members extra additional
+- answer: Growth includes 3 users and can add more only in LATAM and Brazil. Pro includes 5 users. Business includes 5 users, or 10 in LATAM, Brazil, Mexico and Colombia. Pro and Business can add users at the extra user price below.
+- rows: Users included ;; Extra users
+
+## fx
+- ask: which exchange rate does the calculator use
+- ask: currency conversion rate
+- ask: why does the converted price change
+- words: exchange rate conversion convert fx display currency daily reference bank
+- answer: Plan prices are list prices in the price list's own currency (INR in India, GBP in the UK and so on), and messages come from the wallet in the rate card's currency. When the calculator shows another display currency, it converts at a daily reference rate (Frankfurter, falling back to Exchange Rate API), not a dealing rate, so a bank's rate on the day differs slightly. Shopify is USD 4.99 a month, so it moves with the exchange rate.
+
+## excluded
+- ask: what is not included in the estimate
+- ask: does the estimate include onboarding
+- ask: volume discount
+- ask: what does the calculator leave out
+- words: excluded exclude estimate leave out not included volume discount large professional services
+- answer: The estimate uses the published plan, user and add-on prices and the region's rate card. It leaves out volume discounts above roughly a million messages a month, custom onboarding and setup, technical account management and professional services (extra advisory calls and paid builds).
+- prices: advisory standard advanced
+
+## onboarding
+- ask: how many onboarding calls
+- ask: what onboarding do we get
+- ask: onboarding on growth
+- ask: is onboarding included
+- ask: onboarding calls on pro
+- words: onboarding calls specialist setup go live guided digital strategic webinar webinars kickoff
+- answer: Every plan gets 30 days of onboarding: guides by email and in-app, videos and group webinars. Growth has no 1:1 calls. Pro bought through a Wati sales rep gets 2 calls with an onboarding specialist (30 min each); Pro bought online gets one 15-minute call for number connection issues. Business gets 4 calls of 1 hour each with a dedicated specialist, against a Success Plan the customer signs. The Journey tab shows it as a timeline.
+- rows: Guided onboarding ;; Dedicated customer success manager
+
+## csm
+- ask: do we get a customer success manager
+- ask: csm on pro
+- ask: dedicated csm
+- ask: account manager
+- ask: quarterly business review
+- words: csm customer success manager account manager dedicated review reviews qbr success plan renewal
+- answer: Business customers get a 1:1 customer success manager by default: a Success Plan in days 31 to 60 with 2 calls a month (1 hour each), then a monthly call and a quarterly business review, plus renewal planning. Growth and Pro are on scaled customer success: weekly free tutorial group calls, monthly feature updates and a 15-minute 1:1 call when needed.
+- internal: Larger accounts on other plans can also get a 1:1 CSM; Customer Success decides (Post-Sales Service Scope Notice, 30 Nov 2026).
+- link: [What a dedicated CSM does](https://support.wati.io/en/articles/15054074-understanding-the-role-of-your-dedicated-customer-success-manager-csm)
+- rows: Dedicated customer success manager ;; Priority support
+
+## advisory
+- ask: advisory calls
+- ask: how many advisory calls
+- ask: technical advisory
+- ask: calls with a solutions engineer
+- words: advisory calls technical solutions engineer advice consultation written solution poc proof concept
+- answer: Advisory calls are 30 to 45 minutes of advice from a solutions engineer; the customer's team builds. Growth has none. Eligible Pro accounts get 5 free a year plus written solutions by email; Business and selected accounts get 8 to 12 free a year. Eligibility depends on plan, region and total subscription (the CSM confirms it), and unused calls expire at the end of the term. Extra calls are sold in packs of 12.
+- prices: advisory
+
+## services
+- ask: paid implementation
+- ask: can wati build the chatbot for us
+- ask: implementation cost
+- ask: professional services price
+- ask: paid build price
+- words: implementation build builds professional services paid done for you migration developer
+- answer: Wati's Technical Advisory and Implementation Services team can build it for a one-time fee. Standard build (no API or webhook, for example a chatbot up to 50 steps): 1 to 2 business days. Advanced build (one outside system, for example a booking bot, an order status bot or an AI agent that takes actions): 5 to 10 business days. Two or more systems, migrations and optimisation are quoted. Every build includes 5 business days for testing, go-live and 5 days of aftercare, and work starts after payment.
+- internal: Standard build in USD: the notice and the local prices equal USD 200, but the billing system's USD price reads USD 300 (Q21 in the pricing questions).
+- prices: standard advanced

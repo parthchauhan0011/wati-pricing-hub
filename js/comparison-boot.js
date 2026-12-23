@@ -20,9 +20,19 @@
 
   Promise.all([
     KB.json("config/hub.json"), KB.text("kb/regions.md"), KB.text("kb/features.md"),
-    KB.text("kb/support-links.md"), KB.text("kb/ask-answers.md"),
+    KB.text("kb/support-links.md"), KB.text("kb/ask-answers.md"), KB.text("kb/journey.md"),
     KB.json("data/calculator/all-regions.json"), KB.json("data/countries.json")
   ]).then(function (r) {
+    var jmd = r.splice(5, 1)[0];       // kb/journey.md: paid service prices for the Ask box
+    try {
+      var jt = KB.tables(jmd), JP = { prices: {}, label: {}, unit: {} };
+      (jt["Paid service prices"] || []).forEach(function (x) {
+        var o = {}; ["advisory", "standard", "advanced"].forEach(function (k) { var n = KB.n(x[k]); if (typeof n === "number") o[k] = n; });
+        JP.prices[String(x.currency).trim()] = o;
+      });
+      (jt["Paid services"] || []).forEach(function (x) { JP.label[x.key] = x.service; JP.unit[x.key] = x.unit; });
+      window.JPRICES = JP;
+    } catch (e) { window.JPRICES = null; }
     var cfg = r[0], regions = KB.parseRegions(r[1]), tabs = regions.tabs.__order;
     return Promise.all([KB.text("kb/pricing/all-regions.md")].concat(tabs.map(function (g) { return KB.text("kb/pricing/" + g + ".md"); })))
       .then(function (md) {

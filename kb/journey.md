@@ -16,6 +16,8 @@ How the page reads this file:
 - `{name}` and `{email}` are replaced with what the rep typed; a sentence with an empty one is dropped.
 - Support hours come from the "Support and onboarding" rows in kb/features.md, not from here.
 - Plan prices come from kb/pricing/<region>.md, not from here.
+- Paid service prices come from the "Paid service prices" table below, in the price list's own
+  currency (Chargebee item prices). A currency with no row there (SAR, AED) shows USD.
 
 ## At a glance
 
@@ -47,12 +49,31 @@ How the page reads this file:
 
 ## Paid services
 
-| service | what you get | price | plans |
+| key | service | what you get | unit | plans |
+| --- | --- | --- | --- | --- |
+| advisory | Extra advisory calls | 12 advisory calls with a solutions engineer (30 to 45 min each, advice only, your team builds). | for 12 calls | pro business |
+| standard | Standard build | We build it for you, no API or webhook: a chatbot up to 50 steps, chat assignment rules, or a click-to-WhatsApp ad to chatbot to agent flow. Delivered in 1 to 2 business days. | per build | growth pro business |
+| advanced | Advanced build | One outside system: a chatbot over 50 steps, a booking bot linked to your calendar, a Shopify or WooCommerce order status bot, an AI agent that takes actions or a voice AI use case. Delivered in 5 to 10 business days. | per build | growth pro business |
+| custom | Strategic, migration or optimisation | 2 or more connected systems, several chatbots or AI agents, a rebuild from another provider, or improving what is live. | Custom quote | growth pro business |
+
+## Paid service prices
+
+One-time charges, as priced in Chargebee (Professional Services: Advisory Calls, Paid Implementation
+(Standard), Paid Implementation (Advanced)), read 23 Dec 2026.
+
+| currency | advisory | standard | advanced |
 | --- | --- | --- | --- |
-| Extra advisory calls | 12 advisory calls with a solutions engineer | USD 300 | pro business |
-| Standard build | We build it for you, no API or webhook: a chatbot up to 50 steps, chat assignment rules, or a click-to-WhatsApp ad to chatbot to agent flow. Delivered in 1 to 2 business days. | USD 200 per build | growth pro business |
-| Advanced build | One outside system: a chatbot over 50 steps, a booking bot linked to your calendar, a Shopify or WooCommerce order status bot, an AI agent that takes actions or a voice AI use case. Delivered in 5 to 10 business days. | USD 500 per build | growth pro business |
-| Strategic, migration or optimisation | 2 or more connected systems, several chatbots or AI agents, a rebuild from another provider, or improving what is live. | Custom quote | growth pro business |
+| USD | 300 | 200 | 500 |
+| INR | 19,999 | 18,810 | 47,025 |
+| GBP | 224 | 151.23 | 378.07 |
+| EUR | 268 | 181.06 | 452.64 |
+| SGD | 384 | 257.50 | 643.74 |
+| MYR | 1,222 | 817 | 2,042.50 |
+| IDR | 5,445,600 | 3,647,400 | 9,118,500 |
+| HKD | 2,353 | 1,568.88 | 3,922.20 |
+| BRL | 1,675 | 1,110 | 2,775 |
+| MXN | 5,577 | 3,722 | 9,305 |
+| COP | 984,479 | 655,400 | 1,638,500 |
 
 ## Footnotes
 
@@ -69,4 +90,5 @@ How the page reads this file:
 | plan=pro&cycle=annual | The Onboarding Framework puts Pro annual (and paid onboarding) in Strategic, but the customer notice does not. Confirm with Onboarding before promising Strategic onboarding on Pro annual. |
 | plan=business | 1:1 CSM is the default on Business. Larger accounts on other plans can also get a 1:1 CSM; Customer Success decides. |
 | group=not:latam,sea,europe | The onboarding tiers started on 1 Dec 2026 in Brazil, LATAM, Iberia and SEA. Other regions keep the current onboarding structure for now: confirm with Onboarding for this region. |
-| list=india | Extra advisory calls: a local package of 12 calls for INR 20,000 was quoted internally in Dec 2026; the notice says USD 300. Confirm the local price before quoting it. |
+| always | Paid service prices are Chargebee's one-time charges in the price list's currency. Standard build in USD: the notice and every local price equal USD 200, but Chargebee's USD price reads USD 300 (asked as Q21 in the pricing questions sheet). |
+| list=sar,aed | Chargebee has no SAR or AED price for paid services, so they show in USD. |

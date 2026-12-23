@@ -370,6 +370,7 @@
         if (m) f.links.push([m[1], m[2]]);
       }
       else if (line.indexOf("- rows: ") === 0) f.rows = line.slice(8).split(" ;; ");
+      else if (line.indexOf("- prices: ") === 0) f.prices = line.slice(10).split(/\s+/).filter(Boolean);
     });
     return FAQ;
   }

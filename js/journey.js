@@ -10,9 +10,11 @@
    Prices:   kb/pricing/*.md (the same files as the calculator)
    Support:  kb/features.md  ("Support and onboarding" rows)
 
-   The customer's name and email never leave this page: they are not stored,
-   and nothing typed is sent to the usage tracker. The hub only hears which
-   plan and cycle were picked and when presenting starts or stops.
+   Tracking: the hub logs which plan and cycle were picked, presenting (start,
+   end and how long) and the estimate being used. The customer name and email
+   the rep typed go with those events, so the tracker's Journey log shows which
+   customers were shown a journey. The tracker keeps them in Journey log only,
+   not in the raw Events log. Nothing is kept in the browser.
    ===================================================================== */
 (function () {
   "use strict";
@@ -26,15 +28,19 @@
   var MONTHS = { annual: 12, quarterly: 3, monthly: 1 };
 
   var DB = null, J = null, SUPPORT = null, LOCALES = {}, GROUP_OF = {};
-  var S = { list: null, plan: "pro", cycle: "annual", name: "", email: "", est: null, estOn: false, presenting: false };
+  var S = { list: null, plan: "pro", cycle: "annual", name: "", email: "", est: null, estOn: false, presenting: false, since: 0 };
 
   /* ------------------------------------------------------------ journey.md */
   function parseJourney(md) {
-    var t = KB.tables(md), out = { glance: {}, timeline: [], who: [], paid: [], notes: [], foot: [] };
+    var t = KB.tables(md), out = { glance: {}, timeline: [], who: [], paid: [], prices: {}, notes: [], foot: [] };
     (t["At a glance"] || []).forEach(function (r) { out.glance[r.item] = r; });
     out.timeline = t["Timeline"] || [];
     out.who = t["Who helps you"] || [];
     out.paid = t["Paid services"] || [];
+    (t["Paid service prices"] || []).forEach(function (r) {
+      var o = {}; ["advisory", "standard", "advanced"].forEach(function (k) { var v = KB.n(r[k]); if (typeof v === "number") o[k] = v; });
+      out.prices[String(r.currency).trim()] = o;
+    });
     out.notes = t["Internal notes"] || [];
     var inFoot = false;
     md.split("\n").forEach(function (line) {
@@ -224,14 +230,22 @@
     });
   }
 
+  /* a paid service in the price list's own currency (Chargebee), else USD */
+  function servicePrice(key) {
+    var e = entry(), ccy = e && J.prices[e.ccy] && J.prices[e.ccy][key] !== undefined ? e.ccy : "USD";
+    var v = J.prices[ccy] && J.prices[ccy][key];
+    return typeof v === "number" ? money(v, ccy) : "";
+  }
   function renderPaid() {
     var tb = $("jPaid").tBodies[0]; tb.innerHTML = "";
     var rows = J.paid.filter(function (r) { return String(r.plans || "").split(/\s+/).indexOf(S.plan) !== -1; });
     rows.forEach(function (r) {
-      var tr = el("tr");
+      var tr = el("tr"), amt = servicePrice(r.key);
       tr.appendChild(el("td", "svc", r.service));
       tr.appendChild(el("td", null, r["what you get"]));
-      tr.appendChild(el("td", "num", r.price));
+      var td = el("td", "num", amt || r.unit);
+      if (amt && r.unit) td.appendChild(el("small", "unit", r.unit));
+      tr.appendChild(td);
       tb.appendChild(tr);
     });
     $("jPaidSec").hidden = !rows.length;
@@ -267,8 +281,12 @@
   }
 
   /* ------------------------------------------------------------ events */
-  function report(detail, target) {
-    try { if (P.__hubJourney) P.__hubJourney(detail, target || ""); } catch (e) {}
+  /* every journey event carries the plan and cycle on screen; once the rep has typed
+     a name, the customer and email too (the tracker files them in Journey log only) */
+  function report(detail, target, value) {
+    var extra = { plan: S.plan, cycle: S.cycle, est: !!(S.estOn && S.est && S.est.plan === S.plan && S.est.cycle === S.cycle) };
+    if (S.name) { extra.customer = S.name.slice(0, 80); extra.email = S.email.slice(0, 120); }
+    try { if (P.__hubJourney) P.__hubJourney(detail, target || "", value, extra); } catch (e) {}
   }
   function readEstimate() {
     var est = null;
@@ -283,13 +301,17 @@
     $("jStop").hidden = !on;
     try { if (P.__hubPresent) P.__hubPresent(on); } catch (e) {}
     window.scrollTo(0, 0);
-    if (on) $("jStop").focus();
-    report("present", on ? "on" : (why || "off"));
+    if (on) { $("jStop").focus(); S.since = Date.now(); report("present", "on"); }
+    else if (S.since) report("present_end", why || "button", Math.round((Date.now() - S.since) / 1000));
   }
 
   function wire() {
     $("jName").addEventListener("input", function () { S.name = this.value.trim(); renderWelcome(); });
     $("jEmail").addEventListener("input", function () { S.email = this.value.trim(); renderTimeline(); renderWho(); });
+    /* logged when the rep finishes typing (the field loses focus or Enter), not on every key */
+    function committed() { if (S.name) report("customer", S.plan + "|" + S.cycle); }
+    $("jName").addEventListener("change", committed);
+    $("jEmail").addEventListener("change", committed);
     $("jPlans").addEventListener("click", function (e) {
       var b = e.target.closest("button[data-plan]"); if (!b || b.disabled || b.dataset.plan === S.plan) return;
       S.plan = b.dataset.plan; render(); report("plan", S.plan);
@@ -306,6 +328,12 @@
     $("jPresent").addEventListener("click", function () { present(true); });
     $("jStop").addEventListener("click", function () { present(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && S.presenting) present(false, "escape"); });
+    /* the tab hidden or closed while presenting: log the time so far, keep counting on return */
+    document.addEventListener("visibilitychange", function () {
+      if (!S.presenting) return;
+      if (document.visibilityState === "hidden") { report("present_end", "hidden", Math.round((Date.now() - S.since) / 1000)); S.since = 0; }
+      else S.since = Date.now();
+    });
     $("jClear").addEventListener("click", function () {
       S.name = S.email = ""; $("jName").value = ""; $("jEmail").value = ""; S.estOn = false;
       render(); report("clear");

@@ -334,7 +334,7 @@
     switch (type) {
       case "ask":
         return track("ask", { detail: extra.q || detail, target: extra.section || "",
-          extra: { answer: String(extra.a || "").slice(0, 900), matched: extra.k === "none" ? "" : (extra.m || ""), kind: extra.k || "" } });
+          extra: { answer: String(extra.a || "").slice(0, 900), kind: extra.k || "" } });   // no verdict: only a Yes or No click rates an answer
       case "feedback": return track("feedback", { detail: detail === "yes" ? "yes" : "no", extra: { ref: extra.ref || "" } });
       case "calc": return track("compare", { detail: "open_calc", target: detail });
       case "help": return track("compare", { detail: "help_link", target: detail });
@@ -367,10 +367,15 @@
     var w = frameWin("journey"); if (!w || !S.list) return;
     try { w.__journey.setList(S.list); } catch (e) {}
   }
-  /* what the journey reports: plan, cycle, present, use_estimate, clear. Never the name or email. */
-  window.__hubJourney = function (detail, target) {
+  /* what the journey reports: customer, plan, cycle, present, present_end (value = seconds),
+     use_estimate, clear. extra holds plan, cycle and, once typed, the customer and email,
+     which the tracker files in its Journey log only. */
+  window.__hubJourney = function (detail, target, value, extra) {
     if (S.view !== "journey") return null;
-    return track("journey", { detail: String(detail).slice(0, 30), target: String(target || "").slice(0, 40) });
+    var x = {};
+    if (extra && typeof extra === "object") ["plan", "cycle", "est", "customer", "email"].forEach(function (k) { if (extra[k] !== undefined && extra[k] !== "") x[k] = extra[k]; });
+    return track("journey", { detail: String(detail).slice(0, 30), target: String(target || "").slice(0, 40),
+      value: typeof value === "number" && isFinite(value) ? value : undefined, extra: x });
   };
   /* presenting hides the bars, so the customer sees only the journey */
   var presenting = false;
