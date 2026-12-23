@@ -111,7 +111,6 @@ Shown under a price list's name.
 
 | Price list | Note |
 | --- | --- |
-| india | The customer calculator is the version to send to a customer. |
 | sar | Plan and add-ons billed in SAR; messages from the USD wallet on the Middle East rate card. |
 | aed | Plan and add-ons billed in AED; messages from the USD wallet on the Middle East rate card. |
 | china | Growth is not sold in mainland China. Quarterly billing is not launched here. |

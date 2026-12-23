@@ -208,7 +208,6 @@ function variantHtml(v, tab, first) {
   var links = [];
   if (v.calc) links.push('<a class="w-btn calc" href="' + v.calc + '" data-calc="' + v.id + '">Open ' + esc(v.name.replace(/ \(.*\)/, "")) + ' calculator<span class="w-btn__icon" aria-hidden="true">↗</span></a>');
   else links.push('<a class="w-btn w-btn--ghost calc" href="' + V["middle-east"].calc + '" target="_blank" rel="noopener" data-calc="' + v.id + '">Middle East calculator (USD)' + EXT + '</a>');
-  if (v.id === "india") links.push('<a class="pill-link" href="https://parthchauhan0011.github.io/wati-pricing-india/" target="_blank" rel="noopener" data-calc="india-customer">Customer calculator (shareable)' + EXT + '</a>');
   (v.rateCards.items || []).forEach(function (r) { links.push('<a class="pill-link" href="' + r.url + '" target="_blank" rel="noopener">Rate card: ' + esc(r.label) + EXT + '</a>'); });
   var model = v.mac ? "MAC plan" : "Non-MAC plan";
   var h = '<div class="variant' + (first ? '' : ' hidden') + '" data-v="' + v.id + '" id="' + v.id + '" role="tabpanel">';

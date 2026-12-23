@@ -11,9 +11,9 @@
     --blue:#64C0FF;   --blue-soft:#E4F2FE;   /* Signal Blue                  */
     --yellow:#ECDF79; --yellow-soft:#FBF6D6; /* Hello Yellow                 */
     --pink:#9ADCDE;   --pink-soft:#E8F6F6;   /* Sent Aqua replaces the pink  */
-    --black:#11140A;  --ink-soft:#54584A; --muted:#6D7164;  /* Olive Black / Bark / Moss */
-    --page:#FAFCF5;   --card:#FFFFFF;        /* Inbox Zero                   */
-    --rule:#DCDFD8;   --rule-soft:#EDF0E7;   /* Mist                         */
+    --black:#26291E;  --ink-soft:#54584A; --muted:#6D7164;  /* olive type as on wati.io / Bark / Moss */
+    --page:#F3F5F0;   --card:#FFFFFF;        /* wati.io sage page, white cards */
+    --rule:#E1E4DC;   --rule-soft:#EAEDE5;   /* softer hairlines, no shadows   */
     --warn:#B42318;   --on-warn:#FAFCF5;     /* functional, not in the deck  */
     --on-ink:#FAFCF5;                       /* text on a --black surface      */
     --on-brand:#FAFCF5;                     /* off-white on Read Green, 5.0:1 */
@@ -24,8 +24,13 @@
     --wash-2:rgba(255,255,255,.75);
     --totals-bg:#FDFEFA;
     --logo-ink:#002300;                     /* Forest wordmark on light       */
-    --shadow:0 1px 2px rgba(17,20,10,.04), 0 18px 40px -28px rgba(17,20,10,.28);
+    --shadow:none;                          /* wati.io surfaces are flat      */
     --font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sel-bg:#002300; --sel-ink:#FAFCF5;    /* selected chips and steps       */
+    --pill:#DCDFD8;   --pill-hover:#D0D4CA; /* the website's grey pill        */
+    --deep:#002300;   --mint:#71E29A;
+    --grid:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><rect x='4.5' y='4.5' width='35' height='35' rx='10.5' fill='none' stroke='%23FAFCF5' stroke-opacity='.055'/></svg>");
   }
 
   /* Dark mode, opt-in only. Brand accents keep their hue; the tints become deep
@@ -50,7 +55,10 @@
     --wash-2:rgba(255,255,255,.09);
     --totals-bg:#071A0C;
     --logo-ink:#FAFCF5;                     /* off-white lockup on Forest     */
-    --shadow:0 1px 2px rgba(0,0,0,.40), 0 18px 40px -28px rgba(0,0,0,.80);
+    --shadow:none;
+    --sel-bg:#71E29A; --sel-ink:#002300;
+    --pill:#1C3A24;   --pill-hover:#24482D;
+    --deep:#00330F;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -525,3 +533,98 @@
   .glist li::before{content:"";flex:none;width:15px;height:15px;margin-top:3px;border-radius:5px;
     background:var(--green-soft) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='%232B7B48' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/11px no-repeat}
   .gfoot{margin:16px 0 0;font-size:12px;color:var(--muted)}
+
+/* =====================================================================
+   wati.io refresh (Dec 2026)
+   Calm sage page and flat white cards; the quote is the one bold element: a
+   forest panel with the website's unit grid. Its palette is set by redefining
+   the variables on .receipt, so every line, input and button inside adapts.
+   ===================================================================== */
+  h1,h2,h3{letter-spacing:-.03em}
+  .masthead h1 mark{background:none;color:inherit;padding:0}
+  .lede{color:var(--ink-soft)}
+
+  /* small labels: Geist Mono, as the website's section labels */
+  .label,.ghead,.ctrl-l,.chan-t,.cards h4,.aibox h3,.freebox h3,.mix-t,.disc label,.grand .l small,
+  .p-tot small,.p-ih,.tag,.mbar .l{font-family:var(--mono);font-weight:500;letter-spacing:.04em}
+  .label,.ghead,.cards h4,.chan-t,.p-ih{color:var(--green)}
+  .mix-t b,.mbar .l b{font-family:var(--font)}
+
+  /* flat cards, tighter radii */
+  .q{border-radius:12px;border-width:1px}
+  @media (prefers-reduced-motion: no-preference){ .q:focus-within{box-shadow:none;border-color:var(--hair-2)} }
+  .chan-in{border-width:1px;border-radius:12px;box-shadow:none}
+  .chips li:hover{transform:none}
+  input[type=number],select,.selwrap select{border-width:1px;border-radius:8px}
+
+  /* the steps are a real sequence: the brand's rounded-square unit */
+  .q-num{width:26px;height:26px;border-radius:30%;background:var(--sel-bg);color:var(--sel-ink)}
+
+  .chip{border-width:1px}
+  .chip:hover{border-color:var(--ink-soft)}
+  .chip[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-ink)}
+  .cycle{background:var(--rule-soft)}
+  .cycle button[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink)}
+  .cards a,.fxline button{border-width:1px}
+  .cards a:hover{border-color:var(--ink-soft);background:var(--card)}
+
+  /* buttons: Read Green primary, the website's grey pill for the rest */
+  .btn{border:0;background:var(--pill);color:var(--black)}
+  .btn:hover{background:var(--pill-hover);border-color:transparent}
+  .btn.pri{background:var(--green);color:var(--on-brand)}
+  .linkbtn:hover{background:transparent}
+
+  /* no entrance animation on every section */
+  .reveal,.reveal.in{opacity:1;transform:none;transition:none}
+  @media (prefers-reduced-motion: no-preference){ .cards a:hover,.btn:hover{transform:none} }
+
+  /* ---------- the quote panel ---------- */
+  .receipt{
+    --black:#FAFCF5; --ink-soft:#CBD2C4; --muted:#A9B3A3; --card:#0A2E13;
+    --rule:rgba(250,252,245,.16); --rule-soft:rgba(250,252,245,.10);
+    --hair:rgba(250,252,245,.10); --hair-2:rgba(250,252,245,.22);
+    --sunken:rgba(250,252,245,.08); --wash:rgba(250,252,245,.07); --wash-2:rgba(250,252,245,.11);
+    --green:#71E29A; --green-soft:rgba(113,226,154,.14); --on-brand:#002300;
+    --yellow-soft:rgba(236,223,121,.16); --blue-soft:rgba(100,192,255,.14); --pink-soft:rgba(154,220,222,.14);
+    --pill:rgba(250,252,245,.12); --pill-hover:rgba(250,252,245,.18);
+    --totals-bg:#001B00;
+    background:var(--deep);color:var(--black);border:0;border-radius:16px}
+  .r-head{background:linear-gradient(180deg,transparent 0,transparent 30%,var(--deep) 78%),var(--grid);padding-top:24px}
+  .fxline button{color:var(--black)}
+  :root[data-theme="dark"] select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%23F0F4E8' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>")}
+  .r-head h2{font-size:1.75rem}
+  .line.extra .l-name::after{color:#ECDF79}
+  .pendbar{border-top-color:var(--hair)}
+  .receipt .btn.pri{background:#FAFCF5;color:#002300}
+  .receipt .btn.pri:hover{background:#FFFFFF;color:#002300}
+  .receipt .btn{background:transparent;color:#FAFCF5;box-shadow:inset 0 0 0 1.5px rgba(250,252,245,.5)}
+  .receipt .btn:hover{background:rgba(250,252,245,.08)}
+  .receipt .btn.pri{box-shadow:none}
+  .grand .v{font-size:2.25rem}
+  .rcol{scrollbar-color:var(--rule) transparent}
+  .rcol .totals{box-shadow:0 -10px 20px -14px rgba(0,0,0,.6)}
+  :root[data-theme="dark"] .receipt{box-shadow:inset 0 0 0 1px rgba(250,252,245,.10)}
+
+  /* plans */
+  .plan{border-radius:12px}
+  .gcard{border-width:1px;border-radius:12px;box-shadow:none}
+  .gcard.best{border-color:var(--sel-bg);box-shadow:inset 0 0 0 .5px var(--sel-bg)}
+  .glist li::before{border-radius:30%;background:var(--sel-bg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='%23FAFCF5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/11px no-repeat}
+  :root[data-theme="dark"] .glist li::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4L18 8' fill='none' stroke='%23002300' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+
+  /* phone bar: forest, like the panel it summarises */
+  @media (max-width:980px){
+    .mbar{background:var(--deep);color:#FAFCF5}
+    .mbar .l{color:var(--mint)}
+    .mbar .l b,.mbar .v{color:#FAFCF5}
+  }
+
+  /* a PDF is printed light, whatever the screen shows */
+  @media print{
+    .receipt{--black:#26291E; --ink-soft:#54584A; --muted:#6D7164; --card:#FFFFFF;
+      --rule:#DCDFD8; --rule-soft:#EAEDE5; --hair:rgba(17,20,10,.07); --hair-2:rgba(17,20,10,.16);
+      --green:#2B7B48; --green-soft:#DFF3E4; --totals-bg:#FFFFFF;
+      background:#FFFFFF;border:1px solid #DCDFD8}
+    .r-head{background:none}
+    .line.extra .l-name::after{color:#7a6410}
+  }

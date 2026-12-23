@@ -5,21 +5,31 @@
    the focus.
    ===================================================================== */
 :root{
-  --green:#2B7B48; --green-soft:#D8F6DE; --green-hover:#286D41;
-  --forest:#002300; --ink:#11140A; --ink-soft:#54584A; --muted:#6D7164;
-  --page:#FAFCF5; --card:#FFFFFF; --rule:#DCDFD8; --rule-soft:#EDF0E7;
-  --mist:#DCDFD8; --yellow:#ECDF79; --yellow-soft:#FBF6D6;
+  /* wati.io (Dec 2026): sage page, olive-black type, forest panels, flat surfaces */
+  --green:#2B7B48; --green-soft:#DFF3E4; --green-hover:#286D41;
+  --forest:#002300; --ink:#26291E; --ink-soft:#54584A; --muted:#6D7164;
+  --page:#F3F5F0; --card:#FFFFFF; --rule:#E1E4DC; --rule-soft:#EAEDE5;
+  --mist:#E3E6DD; --pill:#DCDFD8; --pill-hover:#D0D4CA;
+  --yellow:#ECDF79; --yellow-soft:#FBF6D6; --yellow-ink:#5C5214;
+  --sel-bg:#002300; --sel-ink:#FAFCF5;          /* selected chips: forest on light */
+  --deep:#002300; --deep-2:#004013; --mint:#71E29A; --on-deep:#FAFCF5;  /* panels, same in both themes */
   --on-brand:#FAFCF5; --logo-ink:#002300; --sym:#369C5B;
-  --shadow:0 1px 2px rgba(17,20,10,.04), 0 18px 40px -28px rgba(17,20,10,.28);
+  --shadow:0 24px 60px -28px rgba(0,35,0,.38);  /* only for things that float: menus, dialogs, cards over the page */
+  --grid:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><rect x='4.5' y='4.5' width='35' height='35' rx='10.5' fill='none' stroke='%23FAFCF5' stroke-opacity='.055'/></svg>");
   --font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --hubH:120px;
 }
 :root[data-theme="dark"]{
   --green:#60C083; --green-soft:#0D3A1C; --green-hover:#71E29A;
   --forest:#F0F4E8; --ink:#F0F4E8; --ink-soft:#C3C8B8; --muted:#9BA18F;
   --page:#021105; --card:#0A2010; --rule:#1C3A24; --rule-soft:#122810;
-  --mist:#1C3A24; --yellow-soft:#343017; --on-brand:#002300; --logo-ink:#FAFCF5; --sym:#60C083;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 40px -28px rgba(0,0,0,.8);
+  --mist:#14301B; --pill:#1C3A24; --pill-hover:#24482D;
+  --yellow-soft:#343017; --yellow-ink:#ECDF79;
+  --sel-bg:#71E29A; --sel-ink:#002300;          /* mint on dark */
+  --deep:#00330F; --deep-2:#004013;
+  --on-brand:#002300; --logo-ink:#FAFCF5; --sym:#60C083;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -179,5 +189,74 @@ button,select,input{font-family:inherit}
   .cards2,.rgrid{grid-template-columns:1fr}
   .dialog{padding:24px 20px 20px}
   .dialog h1{font-size:25px}
+}
+
+/* =====================================================================
+   wati.io refresh (Dec 2026). Flat sage bars like the website's nav, forest
+   for what is selected, the website's grey pill for secondary actions, and the
+   welcome card as the one forest panel with the unit grid, like the hero.
+   ===================================================================== */
+.hub{background:var(--page)}
+.bar3{background:var(--page)}
+.brand .ttl{color:var(--ink)}
+.intbadge{display:inline-flex;align-items:center;gap:5px;flex:none;height:24px;padding:0 9px 0 7px;border-radius:999px;
+  background:var(--yellow-soft);border:1px solid var(--yellow);color:var(--yellow-ink);font-size:11.5px;font-weight:500;
+  white-space:nowrap;cursor:help}
+.intbadge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.intbadge .short{display:none}
+.seg{background:var(--mist)}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:none;outline:1px solid var(--rule)}
+.langpick,.sw,.iconbtn{border-width:1px}
+.langpick:hover,.sw:hover,.iconbtn:hover{border-color:var(--ink-soft)}
+.chip:hover{background:var(--mist)}
+.chip[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink)}
+.chips.sm .chip{border-width:1px}
+.chips.sm .chip[aria-pressed="true"]{background:var(--card);border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
+.chips .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;font-weight:500}
+.mini{border:0;background:var(--pill);color:var(--ink);height:30px;padding:0 14px}
+.mini:hover{background:var(--pill-hover)}
+.menu{border-radius:12px}
+.mi:hover{background:var(--mist)}
+.loading .dot{border-radius:30%}
+.toast{background:var(--deep);color:var(--on-deep)}
+
+/* welcome: the hero moment */
+.overlay{background:rgba(0,35,0,.42)}
+.dialog{background:var(--deep) var(--grid);color:var(--on-deep);border-radius:18px;box-shadow:var(--shadow)}
+.dialog .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--mint)}
+.dialog h1,.dialog h2{color:var(--on-deep)}
+.dialog .w-sub{color:#C9CFC2}
+.dialog .bigcard{background:rgba(250,252,245,.05);border:1px solid rgba(250,252,245,.16);color:var(--on-deep);border-radius:14px}
+.dialog .bigcard:hover{background:rgba(113,226,154,.10);border-color:var(--mint)}
+.dialog .bc-d{color:#BFC2B9}
+.dialog .w-btn{background:var(--on-deep);color:#002300}
+.dialog .w-btn:hover{background:#FFFFFF}
+.w-btn__icon{background:#369C5B;color:#FFFFFF}
+.dialog .w-btn--plain{background:transparent;color:var(--on-deep);border:1.5px solid rgba(250,252,245,.55)}
+.dialog .w-btn--plain:hover{background:rgba(250,252,245,.08);border-color:var(--on-deep)}
+.dialog .linkbtn{color:#C9CFC2;text-decoration-color:var(--mint)}
+.dialog .linkbtn:hover{color:var(--on-deep)}
+.dialog .rg{background:rgba(250,252,245,.04);border-color:rgba(250,252,245,.13)}
+.dialog .rg h3{color:var(--on-deep)}
+.dialog .rg button{background:transparent;border:1px solid rgba(250,252,245,.28);color:var(--on-deep)}
+.dialog .rg button:hover{border-color:var(--mint);background:rgba(113,226,154,.10)}
+.dialog .rg button b{color:#BFC2B9}
+.dialog .w-close{color:#BFC2B9}
+.dialog .w-close:hover{background:rgba(250,252,245,.08);color:var(--on-deep)}
+.dialog :focus-visible{outline-color:var(--mint)}
+
+/* name card floats over the page, so it keeps the shadow */
+.who{border-radius:14px}
+.who__row input{border-width:1px;border-radius:8px}
+
+@media (max-width:640px){
+  .intbadge{height:22px;padding:0 7px 0 6px;font-size:10.5px;gap:4px}
+  .intbadge .full{display:none}
+  .intbadge .short{display:inline}
+  .intbadge svg{display:none}
+  .seg button{padding:0 9px}
+  .langpick{width:32px;padding:0;justify-content:center}            /* globe only; the select covers it */
+  .langpick select{position:absolute;inset:0;width:100%;max-width:none;padding:0;opacity:0}
+  .langpick::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
