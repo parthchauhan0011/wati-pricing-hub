@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Customer journey - Wati Pricing Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/journey.css">
+<script>
+(function(){ var t=null; try{ t=localStorage.getItem("wph-theme"); }catch(e){}
+  document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light"); })();
+</script>
+</head>
+<body>
+
+<div class="wipbar" id="wipBar">
+  <span class="wiptag">Work in progress</span>
+  <span>A prototype of the customer journey, for feedback. The content follows the Post-Sales Service Scope Notice; check it before relying on it.</span>
+</div>
+
+<div class="layout" id="layout">
+  <aside class="setup" id="setup" aria-label="Set up the journey">
+    <h2>Set up the journey</h2>
+    <p class="hint">Fill this in on the call, then present it. The name and email stay in this tab: they are not saved or logged.</p>
+
+    <section class="q">
+      <div class="qh"><span class="step">1</span><h3>Customer</h3></div>
+      <label class="fld"><span>Customer or company name</span>
+        <input id="jName" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Acme Retail"></label>
+      <label class="fld"><span>Email <em>optional</em></span>
+        <input id="jEmail" type="email" maxlength="120" autocomplete="off" spellcheck="false" placeholder="name@company.com"></label>
+    </section>
+
+    <section class="q">
+      <div class="qh"><span class="step">2</span><h3>Plan and billing</h3></div>
+      <div class="chips" id="jPlans" role="group" aria-label="Plan"></div>
+      <div class="seg" id="jCycles" role="group" aria-label="Billing cycle"></div>
+      <p class="small" id="jPlanNote" hidden></p>
+    </section>
+
+    <section class="q" id="jEstBox" hidden>
+      <div class="qh"><span class="step">3</span><h3>Estimate from the calculator</h3></div>
+      <p class="small" id="jEstText"></p>
+      <button type="button" class="btn" id="jEstUse">Use this estimate</button>
+    </section>
+
+    <div class="acts">
+      <button type="button" class="btn pri" id="jPresent">Present to customer<span class="ic" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5"/></svg></span></button>
+      <button type="button" class="btn" id="jClear">Clear</button>
+    </div>
+
+    <div class="int-only intnotes" id="jInternal" aria-label="Internal notes"></div>
+  </aside>
+
+  <main class="story" id="story">
+    <section class="welcome" aria-labelledby="jTitle">
+      <p class="lbl">Your Wati journey</p>
+      <h1 id="jTitle"><span id="jHello">Welcome to Wati.</span><span class="soft" id="jSub"></span></h1>
+      <div class="price">
+        <p class="big"><span id="jPrice"></span><small id="jPer"></small></p>
+        <p id="jBilled"></p>
+        <p id="jIncl"></p>
+        <p class="est" id="jEst" hidden></p>
+      </div>
+    </section>
+
+    <section class="glance" id="jGlance" aria-label="At a glance"></section>
+
+    <section class="sec" aria-labelledby="jTlHead">
+      <p class="lbl">Your first months</p>
+      <h2 id="jTlHead">From sign-up to growing with Wati</h2>
+      <ol class="timeline" id="jTimeline"></ol>
+    </section>
+
+    <section class="sec" aria-labelledby="jWhoHead">
+      <p class="lbl">Who helps you</p>
+      <h2 id="jWhoHead">Four teams, one journey</h2>
+      <dl class="who" id="jWho"></dl>
+    </section>
+
+    <section class="sec" aria-labelledby="jPaidHead" id="jPaidSec">
+      <p class="lbl">If you need more</p>
+      <h2 id="jPaidHead">Paid help, when your team wants it</h2>
+      <table class="paid" id="jPaid"><thead><tr><th>Service</th><th>What you get</th><th class="num">Price</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <footer class="foot" id="jFoot"></footer>
+  </main>
+</div>
+
+<button type="button" class="stop" id="jStop" hidden>Stop presenting <kbd>Esc</kbd></button>
+
+<script src="js/kb.js"></script>
+<script src="js/journey.js"></script>
+</body>
+</html>

@@ -2,7 +2,8 @@
    Wati Pricing Hub - shell (hub.js)
 
    Owns the bars (view, region, price list), the welcome and location flow,
-   routing (#calc/<region>/<list>, #compare/<region>/<list>), the theme,
+   routing (#calc/<region>/<list>, #compare/<region>/<list>,
+   #journey/<region>/<list>), the theme,
    details, language and internal-notes switches, and usage tracking. The
    calculator and the plan comparison run in frames below the bars; this file
    talks to them through a few small hooks (window.__hub*).
@@ -81,12 +82,13 @@
   var MAX_CALC_FRAMES = 4;   // calculators kept alive, so inputs survive switching back
   function frameSrc(key) {
     if (key === "compare") return "comparison.html";
+    if (key === "journey") return "journey.html";
     return "calculator.html?list=" + encodeURIComponent(key.slice(5)) + "&lang=" + encodeURIComponent(S.lang);
   }
   function ensureFrame(key) {
     if (!FR[key]) {
       var el = document.createElement("iframe");
-      el.title = key === "compare" ? "Plan comparison" : "Calculator: " + LISTS[key.slice(5)].name;
+      el.title = key === "compare" ? "Plan comparison" : key === "journey" ? "Customer journey (work in progress)" : "Calculator: " + LISTS[key.slice(5)].name;
       el.setAttribute("allow", "clipboard-write");
       el.src = frameSrc(key);
       FR[key] = { el: el, ready: false, win: null, used: Date.now(), seen: {} };
@@ -108,23 +110,26 @@
     FR[key].el.src = frameSrc(key);
     if (activeKey() === key) $("loading").hidden = false;
   }
-  function activeKey() { return S.view === "compare" ? "compare" : (S.list ? "calc:" + S.list : null); }
+  function activeKey() { return S.view === "compare" || S.view === "journey" ? S.view : (S.list ? "calc:" + S.list : null); }
+  function frameKey(kind, id) { return kind === "compare" || kind === "journey" ? kind : "calc:" + id; }
+  var KIND_NAME = { compare: "The plan comparison", journey: "The customer journey", calc: "The calculator" };
 
   window.__hubFrameReady = function (kind, id, win) {
-    var key = kind === "compare" ? "compare" : "calc:" + id;
+    var key = frameKey(kind, id);
     var f = FR[key]; if (!f) return;
     f.ready = true; f.win = win;
-    if (kind === "compare") wireCompare(win); else wireCalc(win, id);
+    if (kind === "compare") wireCompare(win); else if (kind === "calc") wireCalc(win, id);
     applySettings(key);
     if (activeKey() === key) {
       $("loading").hidden = true;
       if (kind === "compare") compareGo();
+      if (kind === "journey") journeyGo();
     }
   };
   window.__hubFrameError = function (kind, id, msg) {
-    toast((kind === "compare" ? "The plan comparison" : "The calculator") + " could not load: " + msg, 8000);
+    toast((KIND_NAME[kind] || KIND_NAME.calc) + " could not load: " + msg, 8000);
     track("error", { detail: kind + (id ? " " + id : "") + ": " + msg });
-    if (activeKey() === (kind === "compare" ? "compare" : "calc:" + id)) $("loading").hidden = true;
+    if (activeKey() === frameKey(kind, id)) $("loading").hidden = true;
   };
 
   /* settings into a frame */
@@ -141,6 +146,8 @@
       try { w.setDetails(S.detail); } catch (e) {}
       w.document.body.classList.toggle("internal", S.internal);
       if (S.lang !== "en") translateCompare(w, S.lang);
+    } else if (key === "journey") {
+      root.setAttribute("data-internal", S.internal ? "on" : "off");   // English only while it is a prototype
     } else {
       root.setAttribute("data-detail", S.detail ? "on" : "off");
       root.setAttribute("data-internal", S.internal ? "on" : "off");
@@ -222,6 +229,7 @@
     function fire(type, f) { if (S.view === "calc" && S.list === id) track(type, f); }
     d.addEventListener("change", function (e) {
       var t = e.target; if (!t || !t.id || t.id === "langPick") return;
+      if (FR[key]) FR[key].touched = true;       // the rep has priced something: Journey may offer it
       var ctl = CALC_CONTROLS[t.id], target = "";
       if (t.id.indexOf("ad_") === 0) {
         var k = t.id.slice(3), a = (w.CALC.CONFIG.addons || []).filter(function (x) { return x.k === k; })[0];
@@ -234,6 +242,7 @@
     }, true);
     d.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button, a"); if (!b) return;
+      if (b.tagName === "BUTTON" && FR[key]) FR[key].touched = true;
       if (b.dataset.usecase) fire("calc", { detail: "usecase", target: b.dataset.usecase });
       else if (b.closest("#cycleBar")) {
         var i = Array.prototype.indexOf.call(b.parentNode.children, b), c = w.CALC.CONFIG.cycles[i];
@@ -353,18 +362,53 @@
     cmpSyncing = false;
   }
 
+  /* ------------------------------------------------------------ journey wiring (work in progress) */
+  function journeyGo() {
+    var w = frameWin("journey"); if (!w || !S.list) return;
+    try { w.__journey.setList(S.list); } catch (e) {}
+  }
+  /* what the journey reports: plan, cycle, present, use_estimate, clear. Never the name or email. */
+  window.__hubJourney = function (detail, target) {
+    if (S.view !== "journey") return null;
+    return track("journey", { detail: String(detail).slice(0, 30), target: String(target || "").slice(0, 40) });
+  };
+  /* presenting hides the bars, so the customer sees only the journey */
+  var presenting = false;
+  window.__hubPresent = function (on) {
+    presenting = !!on;
+    document.documentElement.classList.toggle("presenting", presenting);
+    layout();
+  };
+  function stopPresenting() {
+    if (!presenting) return;
+    var w = frameWin("journey");
+    try { if (w) w.__journey.present(false); } catch (e) {}
+    window.__hubPresent(false);
+  }
+  /* the calculator's current quote for a price list, once the rep has used it */
+  window.__hubCalcEstimate = function (id) {
+    var f = FR["calc:" + id]; if (!f || !f.ready || !f.touched) return null;
+    try {
+      var w = f.win, p = w.__calc.pick(), st = w.__calc.state;
+      if (!p) return null;
+      return { plan: p.key, cycle: st.cycle, total: p.totalOut, ccy: st.outCcy };
+    } catch (e) { return null; }
+  };
+
   /* ------------------------------------------------------------ navigation */
   function open(view, list, how) {
     if (!ORDER.length) return;            // nothing to open before the price lists load
     if (!LISTS[list]) list = ORDER[0];
-    if (view !== "calc") view = "compare";
+    if (view !== "calc" && view !== "journey") view = "compare";
     if (view === S.view && list === S.list) return;
+    if (view !== "journey") stopPresenting();
     dwellEnd();
     S.view = view; S.list = list; save();
     renderNav(); setHash();
     var key = activeKey();
     ensureFrame(key); showFrame(key);
     if (view === "compare" && FR.compare.ready) compareGo();
+    if (view === "journey" && FR.journey.ready) journeyGo();
     if (FR[key].ready) applySettings(key);
     dwellStart();
     track("view", { detail: how || "nav" });
@@ -413,7 +457,7 @@
     var h = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (!h) return null;
     var p = h.split("/"), view = null;
-    if (p[0] === "calc" || p[0] === "compare") { view = p.shift(); }
+    if (p[0] === "calc" || p[0] === "compare" || p[0] === "journey") { view = p.shift(); }
     var id = null;
     p.forEach(function (x) {
       if (LISTS[x]) id = x;
@@ -506,11 +550,12 @@
     if (el && !el.disabled) el.focus();
   }
   function showWelcome(start) {
+    stopPresenting();
     $("welcome").hidden = false;
     var r = $("wResume");
     if (saved.view && LISTS[saved.list]) {
       r.hidden = false;
-      r.textContent = "Continue where you left off: " + (saved.view === "calc" ? "Calculator" : "Plan comparison") + " \u00b7 " + LISTS[saved.list].name;
+      r.textContent = "Continue where you left off: " + ({ calc: "Calculator", journey: "Customer journey" }[saved.view] || "Plan comparison") + " \u00b7 " + LISTS[saved.list].name;
     } else r.hidden = true;
     if (start === "region") { W.view = W.view || S.view || "compare"; regionStep(); } else wStep("choose");
   }
@@ -586,7 +631,7 @@
       if (!S.view) open(W.view || saved.view || "compare", defaultList(), "welcome");
     }
     $("wClose").addEventListener("click", dismiss);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { dismiss(); closeMenu(); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { stopPresenting(); dismiss(); closeMenu(); } });
   }
 
   /* ------------------------------------------------------------ name card */

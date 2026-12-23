@@ -25,7 +25,8 @@
     <span class="intbadge" title="For Wati teams only. Don't share this link with customers."><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span class="full">Internal tool</span><span class="short" aria-hidden="true">Internal</span></span>
     <div class="seg" role="group" aria-label="View" id="viewSeg">
       <button type="button" data-view="compare" aria-pressed="false"><span class="lg">Plan comparison</span><span class="sh" aria-hidden="true">Compare</span></button>
-      <button type="button" data-view="calc" aria-pressed="false">Calculator</button>
+      <button type="button" data-view="calc" aria-pressed="false"><span class="lg">Calculator</span><span class="sh" aria-hidden="true">Calc</span></button>
+      <button type="button" data-view="journey" aria-pressed="false" title="Customer journey: work in progress">Journey<span class="wip" aria-label="work in progress">WIP</span></button>
     </div>
     <div class="tools">
       <label class="langpick" title="Language">
@@ -82,6 +83,10 @@
         <button type="button" class="bigcard" data-choose="calc">
           <span class="bc-t">Calculator</span>
           <span class="bc-d">Price a customer's plan and messages, then copy it for email or save a PDF.</span>
+        </button>
+        <button type="button" class="bigcard wide" data-choose="journey">
+          <span class="bc-t">Customer journey <span class="wip">Work in progress</span></span>
+          <span class="bc-d">Show a customer their plan, onboarding, support and first months, live on the call.</span>
         </button>
       </div>
       <button type="button" class="linkbtn" id="wResume" hidden></button>

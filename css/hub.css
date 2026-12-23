@@ -260,3 +260,19 @@ button,select,input{font-family:inherit}
   .langpick::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+/* =====================================================================
+   Journey (work in progress): the WIP tag, the third welcome card, and
+   presenting, where the bars hide so the customer sees only the journey.
+   ===================================================================== */
+.wip{display:inline-block;font:500 9px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;background:var(--yellow-soft);
+  color:var(--yellow-ink);border:1px solid rgba(92,82,20,.2);border-radius:4px;padding:2px 4px;margin-left:6px;vertical-align:1px}
+.bigcard.wide{grid-column:1/-1}
+.dialog .wip{background:rgba(236,223,121,.16);color:#ECDF79;border-color:rgba(236,223,121,.35)}
+html.presenting .hub,html.presenting .who{display:none}
+html.presenting .stage{top:0}
+@media (max-width:640px){
+  .seg .wip{display:none}
+  .bar1{gap:6px}
+  .seg button{padding:0 8px;font-size:12px}
+}
