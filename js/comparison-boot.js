@@ -20,10 +20,17 @@
 
   Promise.all([
     KB.json("config/hub.json"), KB.text("kb/regions.md"), KB.text("kb/features.md"),
-    KB.text("kb/support-links.md"), KB.text("kb/ask-answers.md"), KB.text("kb/journey.md"),
+    KB.text("kb/support-links.md"), KB.text("kb/ask-answers.md"), KB.text("kb/journey.md"), KB.text("kb/rcs.md"),
     KB.json("data/calculator/all-regions.json"), KB.json("data/countries.json")
   ]).then(function (r) {
     var jmd = r.splice(5, 1)[0];       // kb/journey.md: paid service prices for the Ask box
+    var rmd = r.splice(5, 1)[0];       // kb/rcs.md: RCS setup fees per sender country
+    try {
+      window.RCS = (KB.tables(rmd)["Setup fees"] || []).map(function (x) {
+        var f = function (k) { var t = String(x[k] || "").trim(); return t === "-" ? "" : t; };
+        return { country: f("country"), list: f("price list"), setup: f("setup"), recurring: f("recurring"), note: f("note") };
+      }).filter(function (x) { return x.country && x.list; });
+    } catch (e) { window.RCS = null; }
     try {
       var jt = KB.tables(jmd), JP = { prices: {}, label: {}, unit: {} };
       (jt["Paid service prices"] || []).forEach(function (x) {

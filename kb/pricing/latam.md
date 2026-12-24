@@ -52,12 +52,12 @@ that apply to every region are in all-regions.md. Formats: thousands commas are 
 
 ## Rate card add-ons (quoted by hand, not priced in the calculator)
 
-| id | domain | wh | whp | ctwa | ipw | teams | host | onb | wh10 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| latam | $50 | $20 | g | $100 | $149 | $200 | $1,000 | $150 | $100 |
-| brazil | R$300 | R$120 | g | R$600 | R$900 | R$1,200 | R$6,000 | R$900 | R$600 |
-| mexico | MX$900 | MX$370 | g | MX$1,850 | - | MX$3,700 | MX$18,500 | MX$4,000 | MX$1,850 |
-| colombia | COP 195,000 | COP 78,000 | g | COP 390,000 | - | COP 780,000 | COP 3,900,000 | COP 550,000 | COP 390,000 |
+| id | domain | ctwa | ipw | teams | host | onb | wh10 | social |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| latam | $50 | $100 | $149 | $200 | $1,000 | $150 | $100 | $29 |
+| brazil | R$300 | R$600 | R$900 | R$1,200 | R$6,000 | R$900 | R$600 | R$199 |
+| mexico | MX$900 | MX$1,850 | - | MX$3,700 | MX$18,500 | MX$4,000 | MX$1,850 | MX$550 |
+| colombia | COP 195,000 | COP 390,000 | - | COP 780,000 | COP 3,900,000 | COP 550,000 | COP 390,000 | COP 117,000 |
 
 ## MAC plans (active-contact bundles)
 

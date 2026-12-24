@@ -39,7 +39,7 @@ then run the checks (`python3 tools/test.py`) and push the one file.
 
 - **Plan prices:** Extra users: '-' means the plan cannot add seats. Growth sells no extra seats outside Brazil and LATAM (decided 4 Dec 2026), even where the sheet or Chargebee carries a price.
 - **Other fees:** Extra WhatsApp numbers are Business only. Shopify is USD 4.99 a month everywhere (confirmed by Naman, 23 Dec 2026).
-- **Rate card add-ons:** domain = custom domain (one time); wh = 2 extra webhooks a month, for the plans in whp (g = Growth, gp = Growth and Pro); ctwa = CTWA add-on; ipw = IP whitelisting; teams = Teams power user (500 teams); host = dedicated hosting (Business yearly); onb = dedicated onboarding (one time); wh10 = up to 10 webhooks on Business.
+- **Rate card add-ons:** domain = custom domain (one time); ctwa = CTWA add-on (Growth; Pro and Business include it); ipw = IP whitelisting; teams = Teams power user (500 teams); host = dedicated hosting (Business yearly); onb = dedicated onboarding (one time); wh10 = up to 10 webhooks on Business; social = Multiple Social Channel Accounts (Pro, a month; Business includes it). Webhooks are never sold on Growth: Pro has 2 included, Business 4 and can buy up to 10.
 - **Extra automation trigger bands:** You pay the first band that covers the need above the plan's included triggers.
 - **Extra Wati AI credit bands:** Credits are one pool for Wati AI and Astra, bought from 2,000, and do not roll over.
 - **MAC plans:** On MAC plans automation triggers and AI credits come with the contacts (contacts x FUP) and are never billed. Growth cannot top up. Business is sold with no ceiling; the support article still documents 5,000, so the calculator warns above it.
@@ -56,7 +56,7 @@ the plan currency. Write a price as `USD 100` only where Chargebee bills that ad
 | roundrobin | Round-robin chat assignment | user | Pro | Business |
 | apilimit | API monthly limit increase (20M to 40M) | month | Business | - |
 | apihigh | API high volume (200 calls / 10 s) | month | Pro | - |
-| forms | Forms (up to 25) | month | Business | - |
+| forms | WhatsApp flows (Forms), up to 25 | month | Business | - |
 | byoa | BYOA, bring your own AI agent (AI Operator) | agent | Pro | - |
 | blitz | Blitz, 200 messages a second | month | Business | - |
 

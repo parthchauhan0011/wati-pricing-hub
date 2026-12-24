@@ -46,11 +46,11 @@ that apply to every region are in all-regions.md. Formats: thousands commas are 
 
 ## Rate card add-ons (quoted by hand, not priced in the calculator)
 
-| id | domain | wh | whp | ctwa | ipw | teams | host | onb | wh10 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| middle-east | $50 | $20 | g | $100 | $149 | $200 | $1,000 | $100 | $100 |
-| sar | SAR 185 | SAR 75 | g | SAR 380 | SAR 559 | SAR 750 | SAR 3,800 | SAR 375 | SAR 380 |
-| aed | AED 185 | AED 75 | g | AED 370 | AED 550 | AED 740 | AED 3,700 | AED 370 | AED 370 |
+| id | domain | ctwa | ipw | teams | host | onb | wh10 | social |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| middle-east | $50 | $100 | $149 | $200 | $1,000 | $100 | $100 | $29 |
+| sar | SAR 185 | SAR 380 | SAR 559 | SAR 750 | SAR 3,800 | SAR 375 | SAR 380 | SAR 109 |
+| aed | AED 185 | AED 370 | AED 550 | AED 740 | AED 3,700 | AED 370 | AED 370 | AED 109 |
 
 ## Extra automation trigger bands (non-MAC; plan currency)
 

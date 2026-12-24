@@ -40,10 +40,10 @@ that apply to every region are in all-regions.md. Formats: thousands commas are 
 
 ## Rate card add-ons (quoted by hand, not priced in the calculator)
 
-| id | domain | wh | whp | ctwa | ipw | teams | host | onb | wh10 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| europe | €50 | €20 | gp | €100 | €149 | €200 | €1,000 | €100 | €100 |
-| uk | £42 | £19 | gp | £100 | £119 | £84 | £840 | £80 | £84 |
+| id | domain | ctwa | ipw | teams | host | onb | wh10 | social |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| europe | €50 | €100 | €149 | €200 | €1,000 | €100 | €100 | €29 |
+| uk | £42 | £100 | £119 | £84 | £840 | £80 | £84 | £29 |
 
 ## Extra automation trigger bands (non-MAC; plan currency)
 

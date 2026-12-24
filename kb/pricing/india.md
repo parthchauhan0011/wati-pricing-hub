@@ -34,9 +34,9 @@ that apply to every region are in all-regions.md. Formats: thousands commas are 
 
 ## Rate card add-ons (quoted by hand, not priced in the calculator)
 
-| id | domain | wh | whp | ctwa | ipw | teams | host | onb | wh10 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| india | ₹2,000 | ₹1,500 | g | USD 60 | ₹12,999 | ₹15,000 | ₹50,000 | ₹5,000 | ₹7,000 |
+| id | domain | ctwa | ipw | teams | host | onb | wh10 | social |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| india | ₹2,000 | USD 60 | ₹12,999 | ₹15,000 | ₹50,000 | ₹5,000 | ₹7,000 | ₹2,499 |
 
 ## Extra automation trigger bands (non-MAC; plan currency)
 

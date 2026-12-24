@@ -62,14 +62,71 @@ function linkFor(name) {
 function parseCell(v) {
   var s = String(v), m = /^([yna]):(.*)$/.exec(s);
   if (m) return { k: m[1], sub: m[2] };
+  var j = s.indexOf(" ;; "); if (j !== -1) return { k: "v", val: s.slice(0, j), sub: s.slice(j + 4) };
   if (s === "y" || s === "n" || s === "a") return { k: s, sub: "" };
   return { k: "v", val: s, sub: "" };
 }
+/* Channel icons: simple generic glyphs with the channel's name (not the companies' logos). */
+var CH_ICON = {
+  wa: ["WhatsApp", '<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.3-4.1A8 8 0 1 1 20 11.5z"/>'],
+  rcs: ["RCS", '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/><circle cx="8.5" cy="10" r=".9" fill="currentColor"/><circle cx="12" cy="10" r=".9" fill="currentColor"/><circle cx="15.5" cy="10" r=".9" fill="currentColor"/>'],
+  sms: ["SMS", '<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9.5 8h5M9.5 11h5M9.5 14h3"/>'],
+  ig: ["Instagram", '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.2"/>'],
+  fb: ["Messenger", '<path d="M3.5 10a5.5 5.5 0 0 1 5.5-5.5h2A5.5 5.5 0 0 1 16.5 10 5.5 5.5 0 0 1 11 15.5H8.5L5 18v-3.4A5.5 5.5 0 0 1 3.5 10z"/><path d="M18.4 9.2A4.5 4.5 0 0 1 20.5 13a4.5 4.5 0 0 1-1.5 3.4V19l-2.6-1.9h-1.4a4.5 4.5 0 0 1-3.3-1.4"/>'],
+  tt: ["TikTok", '<path d="M10 17.5V5.5l9-2v11"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="14.5" r="2.5"/>']
+};
+function chList(val) { return String(val).replace(/^CH:/, "").split(/\s+/).filter(function (k) { return CH_ICON[k]; }); }
+function chPlain(val) { return chList(val).map(function (k) { return CH_ICON[k][0]; }).join(", "); }
+function chHtml(val) {
+  return '<span class="chs" role="list">' + chList(val).map(function (k) {
+    return '<span class="ch" role="listitem" title="' + CH_ICON[k][0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CH_ICON[k][1] + '</svg><span>' + CH_ICON[k][0] + '</span></span>';
+  }).join("") + '</span>';
+}
+/* {price:<add-on>} and {pack} in a KB cell: the price list's own prices. A [ ] phrase reads
+   "price on request" where a list has no price. {rcs}: the RCS setup fee for the list (kb/rcs.md). */
+function priceOf(v, key) {
+  var S = v.sheet || {}, a;
+  if (key === "number") return v.extraNumber ? vm(v, v.extraNumber) : null;
+  if (key === "build") {
+    var J = window.JPRICES; if (!J) return null;
+    var c = J.prices[v.ccy] && J.prices[v.ccy].standard !== undefined ? v.ccy : "USD", x = J.prices[c] && J.prices[c].standard;
+    return typeof x === "number" ? (c === v.ccy ? money(x, v.sym) : "USD " + num(x)) : null;
+  }
+  if (Object.prototype.hasOwnProperty.call(S, key)) return S[key] || null;
+  a = addonPrice(v, key); return a ? a.txt : null;
+}
+function rcsAmount(t) { var m = /([\d,]+)/.exec(t || ""); return m ? Number(m[1].replace(/,/g, "")) : null; }
+function rcsCell(v) {
+  var rs = (window.RCS || []).filter(function (x) { return x.list === v.id; });
+  if (!rs.length) return "n:not available here yet";
+  var a = rs.map(function (x) { return rcsAmount(x.setup); }).filter(function (n) { return n !== null; }), lo = Math.min.apply(null, a);
+  var same = a.every(function (n) { return n === lo; }) && rs.every(function (x) { return !x.recurring && x.setup.indexOf(",") === -1 && !/ on /.test(x.setup); });
+  return "y:" + (same ? "one-time setup fee USD " : "one-time setup fee from USD ") + num(lo);
+}
+function fillCell(x, v) {
+  var s = String(x);
+  if (!v || s.indexOf("{") === -1) return s;
+  if (s === "{rcs}") return rcsCell(v);
+  s = s.replace(/\[([^\]]*)\]/g, function (m, inner) {
+    var miss = false, out = inner.replace(/\{price:(\w+)\}/g, function (m2, k) { var p = priceOf(v, k); if (!p) miss = true; return p || ""; });
+    return miss ? "price on request" : out;
+  });
+  s = s.replace(/\{price:(\w+)\}/g, function (m, k) { return priceOf(v, k) || "price on request"; });
+  return s.replace(/\{pack\}/g, v.pack || 5);
+}
+function askVal(x, v) { var s = fillCell(x, v); return /^CH:/.test(s) ? chPlain(s) : s; }
 function cellHtml(v) {
+  if (/^CH:/.test(String(v))) return chHtml(v);
   var c = parseCell(v), h;
   if (c.k === "y") h = TICKH(); else if (c.k === "n") h = CROSSH(); else if (c.k === "a") h = '<span class="addon">Add-on</span>'; else h = '<span class="val">' + esc(c.val) + '</span>';
-  if (c.sub) { var always = c.k === "a" || /\d/.test(c.sub) || /free|not sold|not launched|cap|included|not listed/i.test(c.sub); h += '<span class="sub-v' + (always ? ' always' : '') + '">' + esc(c.sub) + '</span>'; }
+  if (c.sub) { var always = c.k === "a" || c.k === "v" || /\d/.test(c.sub) || /free|not sold|not launched|cap|included|not listed|not available|only|multiple/i.test(c.sub); h += '<span class="sub-v' + (always ? ' always' : '') + '">' + esc(c.sub) + '</span>'; }
   return h;
+}
+/* a cell with prices: one version per price list of the region; the selected list's shows */
+function cellFor(x, vs) {
+  if (!vs || !vs.length || String(x).indexOf("{") === -1) return cellHtml(x);
+  if (vs.length === 1) return cellHtml(fillCell(x, vs[0]));
+  return vs.map(function (v) { return '<span class="vp" data-v="' + v.id + '">' + cellHtml(fillCell(x, v)) + '</span>'; }).join("");
 }
 function cellKey(v) { var c = parseCell(v); return c.k + "|" + (c.val || "") + "|" + c.sub; }
 
@@ -77,8 +134,22 @@ function cellKey(v) { var c = parseCell(v); return c.k + "|" + (c.val || "") + "
 function resolveRow(tab, r) {
   var M = TABMETA[tab], o = r[4] || {}, vals = [r[1], r[2], r[3]], note = o.note || "", tag = o.tag;
   if (M.over && M.over[r[0]]) { var x = M.over[r[0]]; vals = [x[0], x[1], x[2]]; if (x[3]) { note = x[3].note || note; tag = x[3].tag; } }
-  vals = vals.map(function (v) { if (v === "CH_G") { note = M.chNote; if (M.chTag) tag = M.chTag; return M.ch; } return v; });
+  if (r[0] === "RCS" && window.RCS) { vals = ["{rcs}", "{rcs}", "{rcs}"]; note = rcsNote(tab); }
   return { name: r[0], vals: vals, note: note, tag: tag, kw: o.kw || "" };
+}
+
+function rcsNote(tab) {
+  var vids = TABS.filter(function (t) { return t[0] === tab; })[0][2];
+  var rs = window.RCS.filter(function (x) { return vids.indexOf(x.list) !== -1; }), groups = {}, order = [];
+  rs.forEach(function (x) {
+    var k = x.setup + (x.recurring ? " + " + x.recurring : "") + (x.note ? " (" + x.note.replace(/\.$/, "") + ")" : "");
+    if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(x.country);
+  });
+  var none = vids.filter(function (id) { return !window.RCS.some(function (x) { return x.list === id; }); }).map(function (id) { return V[id].name; });
+  var t = "Beta, on request. A one-time setup fee for the country the business sends from, then per-message rates by the recipient's country, billed monthly in USD. The fee is refunded if the registration is rejected.";
+  if (order.length) t += " Setup fees: " + order.map(function (k) { return groups[k].join(", ") + " " + k; }).join("; ") + ".";
+  if (none.length) t += (order.length ? " Not available yet for senders in " + none.join(", ") + "." : " Not available yet for senders in this region.");
+  return t;
 }
 
 /* ---------- pricing rows per variant ---------- */
@@ -122,7 +193,7 @@ function includedRows(v, tab) {
   rows.push(row("Messaging speed", function (x, p) { return { growth: "20 msg/sec", pro: "40 msg/sec", business: "80 msg/sec" }[p]; }, { note: "Business can buy 200 msg/sec (Blitz)." }));
   rows.push(row("Astra AI agents", function (x, p) { return { growth: "1", pro: "2", business: "Unlimited" }[p]; }));
   rows.push(row("Voice AI agent", function (x, p) { return p === "business" ? "y" : "n"; }));
-  rows.push(row("Connected channels", function (x, p) { return p === "growth" ? M.ch : (p === "pro" ? "All channels" : "All channels, multiple accounts"); }, { note: M.chNote, tag: M.chTag }));
+  rows.push(row("Channels included", function (x, p) { return p === "business" ? "CH:wa rcs sms ig fb tt" : "CH:wa rcs ig fb tt"; }, { note: "SMS is Business only, through the Twilio for SMS integration. Several Instagram, Messenger or TikTok accounts: Business, or Pro with the Multiple Social Channel Accounts add-on.", kw: "connected channels all channels whatsapp instagram messenger tiktok rcs sms" }));
   if (v.id === "india") {
     rows.push(row("Conversation pricing", function () { return "INR rate card"; }, { note: "Per-message prices are on the INR rate card linked above." }));
     rows.push(row("Wati markup on Meta rates (marketing / utility and auth)", function (x, p) { return { growth: "20% / 30%", pro: "15% / 30%", business: "12% / 20%" }[p]; }, { note: "Internal: 2026 markup, charged as a flat fee per message on the INR rate card.", internal: true }));
@@ -151,18 +222,17 @@ function addonRows(v) {
   u("roundrobin", "Round-robin assignment", { note: "Sold in packs of " + v.pack + " users." });
   s("IP whitelisting", "n", S.ipw ? S.ipw + " / month" : "n:not listed", "y");
   s("Custom domain", S.domain + " one-time", S.domain + " one-time", "y");
-  s("Additional webhooks (2 more)", S.whp.indexOf("g") !== -1 ? S.wh + " / month" : "n", S.whp.indexOf("p") !== -1 ? S.wh + " / month" : "n:2 included", "n:4 included");
-  s("Webhooks, up to 10", "n", "n", S.wh10 + " / month");
-  s("CTWA add-on", S.ctwa + " / month", "y:free for new Pro", "y", { note: "Free for new Pro customers since 27 Oct 2026." });
+  s("Webhooks", "n", "y:2 included", S.wh10 ? "y:4 included, up to 10 for " + S.wh10 + " a month" : "y:4 included", { note: "Not available on Growth. Pro has 2 included; Business has 4 and can buy more, up to 10." });
+  s("CTWA add-on", S.ctwa ? S.ctwa + " / month" : "a:price on request", "y", "y", { note: "Conversions API, conversion tracking, ad insights, Google click-to-message ads and the ads analytics view. Included in Pro and Business." });
   u("apihigh", "API high volume (200 calls / 10 sec)");
   u("apilimit", "API monthly limit increase (40M)");
-  u("forms", "Forms, up to 25");
+  u("forms", "WhatsApp flows (Forms), up to 25", { note: "Pro includes 2 and Business 10. The add-on raises Business to 25." });
   u("blitz", "200 messages a second (Blitz)");
   s("Teams power user (500 teams)", "n", S.teams + " / month", S.teams + " / month");
   s("Dedicated hosting", "n", "n", S.host + " / month", { note: "Annual plans only." });
   u("byoa", v.id === "singapore" || v.id === "malaysia" || v.id === "indonesia" ? "Bring your own AI agent (AI Operator)" : "Bring your own AI agent (BYOA)");
   s("Dedicated onboarding", S.onb + " one-time", S.onb + " one-time", "y", { note: "Sold with monthly Growth and Pro plans." });
-  s("Multiple social channel accounts", "n", "a:price to be confirmed", "y:up to 10 each", { note: "Pro add-on (Dec 2026): up to 10 Instagram, 10 Messenger and 10 TikTok accounts.", tag: "new" });
+  s("Multiple Social Channel Accounts", "n", S.social ? S.social + " / month" : "a:price on request", "y:up to 10 each", { note: "Pro add-on, self-serve: up to 10 Instagram, 10 Messenger and 10 TikTok accounts. Business includes it.", tag: "new" });
   s("Shopify app", "USD 4.99 / month" + pq(v, "shopify"), "USD 4.99 / month" + pq(v, "shopify"), "USD 4.99 / month" + pq(v, "shopify"), pendOpt(v, ["shopify"]));
   return rows;
 }
@@ -191,15 +261,16 @@ var CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="
 var EXT = ' <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 var ROWS = {}; /* id -> resolved row, for answers */
 
-function trHtml(id, name, vals, note, tag, kw, strict, extraText, pendHtml, internal) {
+function trHtml(id, name, vals, note, tag, kw, strict, extraText, pendHtml, internal, vs) {
   var differs = !(cellKey(vals[0]) === cellKey(vals[1]) && cellKey(vals[1]) === cellKey(vals[2]));
   var L = linkFor(name);
-  var text = [name, note, kw || "", extraText || ""].concat(vals).join(" ").toLowerCase();
-  var h = '<tr' + (internal ? ' class="internal-only"' : '') + ' id="' + id + '" data-diff="' + (differs ? 1 : 0) + '" data-text="' + esc(text) + '"><td class="f"><span class="fn">' + esc(name) + '</span>' + tagHtml(tag);
+  var shown = vals.map(function (x) { return (vs && vs.length ? vs : [null]).map(function (v) { return askVal(x, v); }).join(" "); });
+  var text = [name, note, kw || "", extraText || ""].concat(shown).join(" ").toLowerCase();
+  var h = '<tr' + (internal ? ' class="internal-only"' : '') + ' id="' + id + '" data-diff="' + (differs ? 1 : 0) + '" data-text="' + esc(text) + '"><td class="f"><span class="fn">' + esc(name) + '</span>' + (note ? '<button type="button" class="tip" data-tip="' + esc(note) + '" aria-label="About ' + esc(name) + '"><span aria-hidden="true">i</span></button>' : '') + tagHtml(tag);
   if (note) h += '<span class="fnote">' + esc(note) + '</span>';
   if (pendHtml) h += pendHtml;
   if (L) h += '<a class="flink" href="' + L.url + '" target="_blank" rel="noopener">' + L.label + EXT + '</a>';
-  h += '</td>' + vals.map(function (x) { return '<td class="v">' + cellHtml(x) + '</td>'; }).join("") + '</tr>';
+  h += '</td>' + vals.map(function (x) { return '<td class="v">' + cellFor(x, vs) + '</td>'; }).join("") + '</tr>';
   return h;
 }
 function tableHtml(first, body) {
@@ -232,7 +303,7 @@ function variantHtml(v, tab, first) {
 }
 function regionHtml(tab) {
   var T = TABS.filter(function (t) { return t[0] === tab; })[0], M = TABMETA[tab], vs = T[2].map(function (k) { return V[k]; });
-  var h = '<section class="region hidden" id="' + tab + '" data-region="' + tab + '" aria-label="' + esc(T[1]) + '">';
+  var h = '<section class="region hidden" id="' + tab + '" data-region="' + tab + '" data-av="' + vs[0].id + '" aria-label="' + esc(T[1]) + '">';
   h += '<div class="rhead"><div><h1>' + esc(T[1]) + '</h1><div class="meta">' + esc(M.meta) + '</div></div><div class="badges">' + M.badges.map(function (b) { return '<span class="badge' + (b[1] ? ' badge--dark' : '') + '">' + esc(b[0]) + '</span>'; }).join("") + '</div></div>';
   h += '<div class="notes fnote"><ul>' + M.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul></div>';
   /* Pricing section */
@@ -248,7 +319,7 @@ function regionHtml(tab) {
     var body = rows.map(function (r) {
       var R = resolveRow(tab, r), id = tab + "-f-" + slug(R.name);
       ROWS[id] = { id: id, kind: "feature", tab: tab, cat: c.title, name: R.name, vals: R.vals, note: R.note, tag: R.tag };
-      return trHtml(id, R.name, R.vals, R.note, R.tag, R.kw, false, c.title);
+      return trHtml(id, R.name, R.vals, R.note, R.tag, R.kw, false, c.title, null, false, vs);
     }).join("");
     h += cardHtml(tab + "-" + c.id, c.title, c.note ? '<span class="fnote" style="display:inline">' + esc(c.note) + '</span>' : "", tableHtml("Feature", body), true, rows.length);
   });
@@ -260,6 +331,31 @@ var FEAT_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" str
 
 var main = document.getElementById("main");
 main.innerHTML = TABS.map(function (t) { return regionHtml(t[0]); }).join("");
+/* cells with prices show the selected price list's version */
+(function () {
+  var css = Object.keys(V).map(function (id) { return '.region[data-av="' + id + '"] .vp[data-v="' + id + '"]{display:block}'; }).join("");
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+})();
+/* tooltips: hover, keyboard focus or tap on the (i) next to a row name */
+(function () {
+  var box = document.createElement("div"), on = null, openedAt = 0;
+  box.className = "tipbox"; box.setAttribute("role", "tooltip"); box.id = "tipbox"; box.hidden = true; document.body.appendChild(box);
+  function place(b) {
+    if (on !== b) openedAt = Date.now();
+    box.textContent = b.getAttribute("data-tip"); box.hidden = false; on = b; b.setAttribute("aria-describedby", "tipbox");
+    var r = b.getBoundingClientRect(), w = Math.min(320, window.innerWidth - 24);
+    box.style.maxWidth = w + "px";
+    var bw = box.offsetWidth, bh = box.offsetHeight, x = Math.max(12, Math.min(r.left + r.width / 2 - bw / 2, window.innerWidth - bw - 12));
+    var y = r.top - bh - 8; if (y < 8) y = r.bottom + 8;
+    box.style.left = x + "px"; box.style.top = y + "px";
+  }
+  function hide() { if (on) on.removeAttribute("aria-describedby"); box.hidden = true; on = null; }
+  document.addEventListener("mouseover", function (e) { var b = e.target.closest && e.target.closest(".tip"); if (b) place(b); else if (on && !(e.target.closest && e.target.closest(".tipbox"))) hide(); });
+  document.addEventListener("focusin", function (e) { var b = e.target.closest && e.target.closest(".tip"); if (b) place(b); else hide(); });
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".tip"); if (b) { e.preventDefault(); if (on === b && Date.now() - openedAt > 500) hide(); else place(b); } else hide(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  window.addEventListener("scroll", hide, true);
+})();
 
 /* =====================================================================
    Navigation, sub-tabs, sections
@@ -278,7 +374,7 @@ function setVariant(tab, vid, log) {
   var sec = document.getElementById(tab);
   sec.querySelectorAll(".variant").forEach(function (el) { el.classList.toggle("hidden", el.dataset.v !== vid); });
   sec.querySelectorAll(".vtabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.v === vid ? "true" : "false"); });
-  curVariant[tab] = vid; store("wfm-v-" + tab, vid);
+  curVariant[tab] = vid; store("wfm-v-" + tab, vid); sec.setAttribute("data-av", vid);
   if (log) track("variant", tab, vid);
   buildJump();
   try { if (window.parent && window.parent !== window && window.parent.__hubCmpVariant) window.parent.__hubCmpVariant(tab, vid); } catch (e) {}
@@ -526,14 +622,14 @@ function score(P, docs) {
 
 /* ---------- answer pieces ---------- */
 function stateOf(v) { var c = parseCell(v); return c; }
-function phrase(c) { return c.k === "y" ? "included" : c.k === "n" ? (/^not /.test(c.sub) ? c.sub : "not available") : c.k === "a" ? "an add-on" : c.val; }
+function phrase(c) { return c.k === "y" ? "included" : c.k === "n" ? (/^not /.test(c.sub) ? c.sub : "not available") : c.k === "a" ? "an add-on" : (/^CH:/.test(c.val) ? chPlain(c.val) : c.val); }
 function joinPlans(list) { var n = list.map(function (p) { return PLAN_NAME[p]; }); return n.length < 2 ? n.join("") : n.slice(0, -1).join(", ") + " and " + n[n.length - 1]; }
 function addonRowFor(name, vid) {
   var map = { "Round-robin chat assignment": "Round-robin assignment", "Phone number masking": "Phone number masking", "Operator chat visibility (operator privacy)": "Operator scope and privacy",
     "Operator scope": "Operator scope and privacy", "IP whitelisting": "IP whitelisting", "Custom domain": "Custom domain", "Multiple WhatsApp numbers": "Extra WhatsApp number",
-    "200 messages a second (Blitz)": "200 messages a second (Blitz)", "Bring your own AI agent (AI Operator, BYOA)": "Bring your own AI agent", "Webhooks": "Additional webhooks (2 more)",
-    "Dedicated hosting": "Dedicated hosting", "Guided onboarding": "Dedicated onboarding", "Forms": "Forms, up to 25", "Monthly API limit": "API monthly limit increase (40M)",
-    "API rate limit": "API high volume (200 calls / 10 sec)", "Teams (team management)": "Teams power user (500 teams)", "Multiple Instagram, Messenger and TikTok accounts": "Multiple social channel accounts",
+    "200 messages a second (Blitz)": "200 messages a second (Blitz)", "Bring your own AI agent (AI Operator, BYOA)": "Bring your own AI agent", "Webhooks": "Webhooks",
+    "Dedicated hosting": "Dedicated hosting", "Guided onboarding": "Dedicated onboarding", "WhatsApp flows (Forms)": "WhatsApp flows (Forms), up to 25", "Monthly API limit": "API monthly limit increase (40M)",
+    "API rate limit": "API high volume (200 calls / 10 sec)", "Teams (team management)": "Teams power user (500 teams)", "Multiple Instagram, Messenger and TikTok accounts": "Multiple Social Channel Accounts",
     "Connect a Shopify store": "Shopify app" };
   var target = map[name];
   if (!target && /CTWA|72-hour|Ad clicks|Lead attribution|funnel|Unified CTWA/i.test(name)) target = "CTWA add-on";
@@ -543,7 +639,7 @@ function addonRowFor(name, vid) {
   return hit;
 }
 function availabilityText(r, P, vid) {
-  var cs = r.vals.map(stateOf), add = addonRowFor(r.name, vid), nm = r.name;
+  var cs = r.vals.map(function (x) { return stateOf(askVal(x, V[vid])); }), add = addonRowFor(r.name, vid), nm = r.name;
   function addPrice(i) { if (!add) return ""; var c = parseCell(add.vals[i]); return c.k === "v" ? " (" + c.val + ")" : ""; }
   var lowest = null; for (var i = 0; i < 3; i++) { if (cs[i].k === "y" || cs[i].k === "v" && !/^n/.test(cs[i].val)) { lowest = PLANS[i]; break; } }
   if (P.plans.length === 1) {
@@ -572,9 +668,9 @@ function tagLine(r) {
   if (r.tag === "beta") return "In beta.";
   return "";
 }
-function miniTable(rows) {
+function miniTable(rows, vid) {
   var body = rows.map(function (r) {
-    return '<tr><td class="f"><span class="fn">' + esc(r.name) + '</span></td>' + r.vals.map(function (x) { return '<td class="v">' + cellHtml(x).replace('sub-v"', 'sub-v always"') + '</td>'; }).join("") + '</tr>';
+    return '<tr><td class="f"><span class="fn">' + esc(r.name) + '</span></td>' + r.vals.map(function (x) { return '<td class="v">' + cellHtml(fillCell(x, V[vid])).replace('sub-v"', 'sub-v always"') + '</td>'; }).join("") + '</tr>';
   }).join("");
   return '<div class="ans__tbl">' + tableHtml("", body) + '</div>';
 }
@@ -600,7 +696,7 @@ function compareAnswer(P, tab) {
   var a = PLANS.indexOf(P.plans[0]), b = PLANS.indexOf(P.plans[1]); if (a > b) { var t = a; a = b; b = t; }
   var diffs = [];
   Object.keys(ROWS).forEach(function (id) { var r = ROWS[id]; if (r.kind === "feature" && r.tab === tab && cellKey(r.vals[a]) !== cellKey(r.vals[b])) diffs.push(r); });
-  var list = diffs.slice(0, 12).map(function (r) { return '<li><button type="button" class="ans__row" data-go="' + r.id + '">' + esc(r.name) + '</button> <span class="ans__dim">' + esc(phrase(parseCell(r.vals[a]))) + ' → ' + esc(phrase(parseCell(r.vals[b]))) + '</span></li>'; }).join("");
+  var list = diffs.slice(0, 12).map(function (r) { return '<li><button type="button" class="ans__row" data-go="' + r.id + '">' + esc(r.name) + '</button> <span class="ans__dim">' + esc(phrase(parseCell(askVal(r.vals[a], V[curVariant[tab]])))) + ' → ' + esc(phrase(parseCell(askVal(r.vals[b], V[curVariant[tab]])))) + '</span></li>'; }).join("");
   return { text: diffs.length + " features differ between " + PLAN_NAME[PLANS[a]] + " and " + PLAN_NAME[PLANS[b]] + " in " + TABS.filter(function (t) { return t[0] === tab; })[0][1] + ". The first " + Math.min(12, diffs.length) + ":", html: '<ul class="ans__list">' + list + '</ul>', ctx: "Feature comparison", diffMode: true };
 }
 
@@ -618,7 +714,7 @@ function answer(q) {
   var lowq = q.toLowerCase(), force = null;
   if (/\b(messages?|conversations?|conversational)\b.*\b(included?|includes|part of|covered)\b|\b(subscription|plan)\b.*\binclud\w*\b.*\bmessages?\b/.test(lowq)) force = "messages";
   else if (/\bshopify\b.*\b(cost|price|pricing|charge|charged|free|paid|additional|extra|fee)\b|\b(cost|price|charge|fee)\b.*\bshopify\b/.test(lowq)) force = "shopify";
-  else if (/\bastra\b/.test(lowq) && !/voice|channel|training|knowledge|\bkb\b|outbound|learn|shopify|credit|call/.test(lowq)) force = "astra";
+  else if (/\bastra\b/.test(lowq) && !/voice|channel|training|knowledge|\bkb\b|outbound|learn|shopify|credit|call|number|instagram|multiple|several|deploy|same agent/.test(lowq)) force = "astra";
   else if (/\bgoogle\b.*\bads?\b|\bgoogle ad/.test(lowq)) force = "googleads";
   else if (/\bretry|\bretries|re-try/.test(lowq) && !/\bapi\b/.test(lowq)) force = "retry";
   if (force) {
@@ -676,7 +772,7 @@ function renderAnswer(A) {
   h += '<p class="ans__text">' + esc(A.text) + '</p>';
   if (A.internal) h += '<p class="ans__int internal-only">Internal: ' + esc(A.internal) + '</p>';
   if (A.html) h += A.html;
-  if (A.rows && A.rows.length) h += miniTable(A.rows);
+  if (A.rows && A.rows.length) h += miniTable(A.rows, A.vid);
   var acts = [];
   (A.links || []).forEach(function (l) { acts.push('<a class="pill-link" href="' + l[1] + '" target="_blank" rel="noopener" data-help="1">' + esc(l[0]) + EXT + '</a>'); });
   if (A.go) acts.push('<button type="button" class="pill-link" data-go="' + A.go + '">Show in page</button>');

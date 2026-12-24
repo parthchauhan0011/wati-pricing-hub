@@ -22,7 +22,7 @@
   var PLANS = ["growth", "pro", "business"];
   var PLAN_LABEL = { growth: "Growth", pro: "Pro", business: "Business" };
   var ADDONS = ["opscope", "masking", "roundrobin", "apilimit", "apihigh", "forms", "byoa", "blitz"];
-  var SHEET = ["domain", "wh", "whp", "ctwa", "ipw", "teams", "host", "onb", "wh10"];
+  var SHEET = ["domain", "ctwa", "ipw", "teams", "host", "onb", "wh10", "social"];
 
   function KBError(msg) { var e = new Error(msg); e.kb = true; return e; }
 

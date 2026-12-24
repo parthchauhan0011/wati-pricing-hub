@@ -21,7 +21,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: shopify app cost
 - ask: shopify features per plan
 - words: shopify store ecommerce app cost
-- answer: Yes. The Shopify app is billed separately at USD 4.99 a month on every plan. Catalog sync, checkout, abandoned cart recovery and Shopify triggers work on every plan. Segment sync, the newer triggers and Astra for Shopify need Pro or Business. CDP attributes and campaign ROI are Business only.
+- answer: Yes. The Shopify app is billed separately at USD 4.99 a month on every plan. Catalog sync, checkout, abandoned cart recovery and Shopify triggers work on every plan. Segment sync, the newer triggers, Astra for Shopify, CDP attributes and campaign ROI need Pro or Business.
 - link: [Integrating Shopify](https://support.wati.io/en/collections/15693016-integrating-shopify)
 - rows: Shopify app ;; Astra for Shopify (AI commerce agent) ;; Shopify CDP attributes (lifetime spend, AOV, lifecycle stage)
 
@@ -31,7 +31,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: google click to message ads
 - ask: tiktok ads analytics
 - words: google tiktok ads ad click message whitelisting whitelisted
-- answer: Google click-to-message ads are Business only. The Google and TikTok ads analytics view on the ads page is also Business only and appears once the ad account is whitelisted; whitelisting is requested through the Ads team. Meta Click-to-WhatsApp ads work on every plan, with the CTWA add-on for conversion tracking.
+- answer: Google click-to-message ads and the Google and TikTok ads analytics view are on Pro and Business. The analytics view appears once the ad account is whitelisted; whitelisting is requested through the Ads team. Meta Click-to-WhatsApp ads work on every plan; Growth buys the CTWA add-on for conversion tracking.
 - link: [Click-to-WhatsApp and ads pricing](https://support.wati.io/en/articles/16954666-whatsapp-business-platform-api-pricing-changes-service-messages-and-click-to-message-ads)
 - rows: Google click-to-message ads ;; Google and TikTok ads analytics view
 
@@ -111,7 +111,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: keep using whatsapp business app and api
 - ask: coex without facebook profile
 - words: coex coexistence coexistance business app keep history sync
-- answer: Coexistence (the WhatsApp Business app and the API on the same number) is available on Growth, Pro and Business. Since Nov 2026 customers can complete sign-up through Coexistence from the WhatsApp Business app without a Facebook profile.
+- answer: Coexistence (the WhatsApp Business app and the API on the same number) is available on Growth, Pro and Business. Customers can complete sign-up through Coexistence from the WhatsApp Business app without a Facebook profile.
 - link: [Connect via WhatsApp Coexistence](https://support.wati.io/en/articles/11822421-how-to-connect-your-whatsapp-number-to-wati-via-whatsapp-coexistence-coex)
 - rows: Coexistence (WhatsApp Business app and API on the same number)
 
@@ -139,6 +139,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - link: [Multiple Instagram accounts](https://support.wati.io/en/articles/15501075-how-to-connect-and-manage-multiple-instagram-accounts-in-wati)
 - link: [Multiple Messenger accounts](https://support.wati.io/en/articles/16298577-how-to-connect-and-manage-multiple-facebook-messenger-accounts-in-wati)
 - link: [TikTok accounts](https://support.wati.io/en/articles/15701340-how-to-connect-and-manage-tiktok-messages-dms-in-wati)
+- addon: Multiple Social Channel Accounts
 - rows: Multiple Instagram, Messenger and TikTok accounts
 
 ## byoa
@@ -158,11 +159,13 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: capi on pro
 - ask: conversions api pro
 - ask: ctwa add on free for pro
+- ask: is ctwa included in pro
+- ask: ctwa add on on pro
 - ask: customer cannot access capi
 - ask: ctwa conversion tracking
 - words: capi conversion conversions ctwa ads add on free pro tracking
 - addon: CTWA add-on
-- answer: The CTWA add-on (Conversions API, conversion tracking and ad insights) is free for every new Pro customer since 27 Oct 2026, in all regions. For an existing Pro customer, support can ask the tech team to switch it on. Growth can buy it; Business includes it.
+- answer: The CTWA add-on (Conversions API, conversion tracking, ad insights, Google click-to-message ads and the ads analytics view) is included in Pro and Business. Growth can buy it.
 - link: [Click-to-WhatsApp ads](https://support.wati.io/en/collections/13040159-ctwa-click-to-whatsapp-ads)
 - rows: CTWA conversion tracking (Conversions API)
 
@@ -183,8 +186,8 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: webhook events on pro
 - ask: webhooks per plan
 - words: webhook webhooks events subscription
-- addon: Additional webhooks (2 more)
-- answer: Webhooks: none on Growth (some regions sell 2 as an add-on), 2 on Pro, 4 on Business. Business can buy up to 10. Custom webhooks now work on WhatsApp, Instagram, Messenger and TikTok.
+- addon: Webhooks
+- answer: Webhooks: not available on Growth, 2 on Pro, 4 on Business. Business can buy more, up to 10. Custom webhooks work on WhatsApp, Instagram, Messenger and TikTok.
 - link: [Webhooks for message status](https://support.wati.io/en/articles/11463225-how-to-track-template-message-delivery-and-message-status-using-wati-webhooks)
 - rows: Webhooks
 
@@ -206,7 +209,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: salesforce on pro
 - ask: hubspot on growth
 - words: zapier zoho hubspot salesforce woocommerce google sheets integration integrations crm
-- answer: Growth includes 2 integrations, Pro 5 and Business unlimited. Google Sheets, Zapier, Shopify, WooCommerce and Zoho work on every plan. HubSpot needs Pro or Business. Salesforce, Twilio, MoEngage and Schedule reminders are Business only.
+- answer: Growth includes 2 integrations, Pro 5 and Business unlimited. Google Sheets, Zapier, Shopify, WooCommerce and Zoho work on every plan. HubSpot needs Pro or Business. Salesforce, Twilio for SMS, MoEngage and Schedule reminders are Business only.
 - link: [Salesforce integration](https://support.wati.io/en/collections/15691894-integrating-salesforce)
 - rows: Number of integrations ;; HubSpot ;; Salesforce (incl. automatic contact sync)
 
@@ -217,9 +220,9 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: keyword rules limit
 - ask: max steps chatbot
 - words: chatbot chatbots rules rule keyword forms segments limit how many steps
-- answer: Growth: 2 chatbots and 30 keyword actions or rules. Pro and Business: unlimited. Every plan allows 200 steps per chatbot. Forms: none on Growth, 2 on Pro, 10 on Business (Business can buy up to 25). Custom segments are Pro and Business only, launched with up to 10 segments an account (raised on request).
+- answer: Growth: 2 chatbots and 30 keyword actions or rules. Pro and Business: unlimited. Every plan allows 200 steps per chatbot. WhatsApp flows (Forms): none on Growth, 2 on Pro, 10 on Business (Business can buy up to 25). Custom segments are Pro and Business only, launched with up to 10 segments an account (raised on request).
 - link: [Rule-based automation](https://support.wati.io/en/articles/11463193-understanding-rule-based-automation-in-wati)
-- rows: Chatbots ;; Keyword actions and attribute rules ;; Forms ;; Custom segments
+- rows: Chatbots ;; Keyword actions and attribute rules ;; WhatsApp flows (Forms) ;; Custom segments
 
 ## teams
 - ask: maximum teams on business
@@ -235,10 +238,12 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: whatsapp flows on pro
 - ask: how many flows
 - ask: whatsapp flow growth
-- words: flow flows whatsapp form
-- answer: WhatsApp Flows: none on Growth, 10 on Pro, 25 on Business. Business accounts with multiple numbers can use Flows on every number.
+- ask: how many forms
+- words: flow flows whatsapp form forms
+- addon: WhatsApp flows (Forms), up to 25
+- answer: WhatsApp flows (Forms): none on Growth, 2 on Pro, 10 on Business. Business can buy more, up to 25. Business accounts with multiple numbers can use Flows on every number.
 - link: [WhatsApp Flows in Wati](https://support.wati.io/en/articles/11463180-how-to-create-and-use-whatsapp-flows-in-wati)
-- rows: WhatsApp Flows
+- rows: WhatsApp flows (Forms)
 
 ## segments
 - ask: can growth do segments
@@ -256,7 +261,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: masking on pro
 - words: round robin chat visibility privacy scope masking operator pro add on
 - addon: Round-robin assignment
-- answer: Round-robin, phone number masking and operator chat visibility (scope and privacy) are built into Business. Pro can buy each as an add-on, priced per user with a minimum of 5. Growth can't.
+- answer: Round-robin, phone number masking and operator chat visibility (scope and privacy) are built into Business. Pro can buy each as an add-on, priced per user and sold in packs of users (5 in most price lists, 10 in LATAM). With packs of 5, 8 users means 2 packs, billed as 10. Growth can't.
 - link: [Round-robin assignment](https://support.wati.io/en/articles/14270796-how-to-use-round-robin-assignment-for-chats-in-wati)
 - link: [Chat visibility](https://support.wati.io/en/articles/11865694-how-to-restrict-operators-to-view-only-their-assigned-conversations)
 - rows: Round-robin chat assignment ;; Operator chat visibility (operator privacy) ;; Phone number masking
@@ -266,7 +271,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: same email multiple wati accounts
 - ask: login without tenant id
 - words: tenant tenants switch logout login sso otp account accounts email
-- answer: Google SSO and OTP sign-in let users with several Wati accounts switch between them without logging out (Dec 2025). Since Oct 2026 users can also log in without a Tenant ID.
+- answer: Google SSO and OTP sign-in let users with several Wati accounts switch between them without logging out, and log in without a Tenant ID.
 - rows: Google SSO and OTP sign-in, multi-account switching
 
 ## trial
@@ -275,14 +280,13 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: trial extra number
 - words: trial free full ft
 - answer: Full-trial users start on Business features, plus 1 extra WhatsApp number during the trial. If they buy Pro or Growth they lose Business features, and the extra number is deleted unless they buy Business with the Multiple numbers add-on.
-- rows: Full trial runs on Business plan features
 
 ## quarterly
 - ask: is quarterly billing available
 - ask: quarterly plan
 - ask: quarterly price
 - words: quarterly quarter billing cycle
-- answer: Quarterly billing is self-serve in every region except China (since 10 Dec 2026), at about 10% under monthly. Check the region's plan prices for the exact figures.
+- answer: Quarterly billing is self-serve in every region except China, at about 10% under monthly. Check the region's plan prices for the exact figures.
 - internal: Quotes with a quarterly cycle or any discount go to approval in CPQ (#sales-ops-support, 19 Dec 2026).
 - rows: Quarterly price (per month)
 
@@ -295,7 +299,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: astra available on growth
 - ask: is astra on growth plan
 - words: astra agent agents voice included bundle outbound
-- answer: Astra comes with every Wati plan at no extra cost (Oct to Nov 2026): 1 agent on Growth, 2 on Pro, unlimited on Business. Voice agents, call recording and transcripts, and the outbound calling API are Business only. Pro cannot buy more than 2 agents: there is no add-on, so a customer who needs more moves to Business.
+- answer: Astra comes with every Wati plan at no extra cost: 1 agent on Growth, 2 on Pro, unlimited on Business. Voice agents, call recording and transcripts, and the outbound calling API are Business only. Pro cannot buy more than 2 agents: there is no add-on, so a customer who needs more moves to Business.
 - internal: Pro limit of 2 agents with no add-on confirmed by Naman, 23 Dec 2026.
 - link: [Wati and Astra bundle plans](https://support.wati.io/en/articles/17565154-understanding-wati-and-astra-bundle-plans-and-ai-credits)
 - link: [Astra outbound calling API](https://support.wati.io/en/articles/19021273-how-to-set-up-and-use-the-astra-outbound-calling-api)
@@ -306,8 +310,8 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: growth one channel
 - ask: can growth connect instagram and whatsapp
 - words: channel channels growth one single restriction
-- answer: Growth sign-ups from 23 Apr 2026 connect 1 channel (WhatsApp, Instagram, Messenger or RCS), except in GCR and LATAM. Pro connects all channels on one account; Business adds multiple accounts.
-- rows: Connected channels
+- answer: Every plan connects WhatsApp, RCS, Instagram, Messenger and TikTok. SMS is Business only, through the Twilio for SMS integration. Connecting several Instagram, Messenger or TikTok accounts needs Business, or Pro with the Multiple Social Channel Accounts add-on.
+- rows: Channels included ;; Multiple Instagram, Messenger and TikTok accounts
 
 ## notes
 - ask: private notes
@@ -349,7 +353,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: riyal pricing
 - words: sar aed riyal riyals dirham dirhams saudi uae emirates ksa dubai local currency
 - tab: me
-- answer: Since 16 Dec 2026, new customers in Saudi Arabia and the UAE are billed in SAR or AED: plans and add-ons in local currency, messages still from the USD wallet on the Middle East rate card. Existing customers stay on USD. Both price lists, and their calculators, are under Middle East in this hub.
+- answer: Customers in Saudi Arabia and the UAE are billed in SAR or AED: plans and add-ons in local currency, messages from the USD wallet on the Middle East rate card. Both price lists, and their calculators, are under Middle East in this hub.
 - internal: Open deals can stay on old pricing, but billing must set that up by hand (#pricing_updates_gtm, 16 Dec 2026).
 - rows: Monthly price
 
@@ -358,7 +362,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: which region is lebanon
 - ask: syria price list
 - words: lebanon syria lebanese row east middle east region
-- answer: Lebanon and Syria bill as ROW East (since 10 Dec 2026), not Middle East. Use the ROW East price list and calculator.
+- answer: Lebanon and Syria bill as ROW East, not Middle East. Use the ROW East price list and calculator.
 
 ## sea-business
 - ask: can we share business pricing in singapore
@@ -495,3 +499,40 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - answer: Wati's Technical Advisory and Implementation Services team can build it for a one-time fee. Standard build (no API or webhook, for example a chatbot up to 50 steps): 1 to 2 business days. Advanced build (one outside system, for example a booking bot, an order status bot or an AI agent that takes actions): 5 to 10 business days. Two or more systems, migrations and optimisation are quoted. Every build includes 5 business days for testing, go-live and 5 days of aftercare, and work starts after payment.
 - internal: Standard build in USD: the notice and the local prices equal USD 200, but the billing system's USD price reads USD 300 (Q21 in the pricing questions).
 - prices: standard advanced
+
+## rcs
+- ask: rcs pricing
+- ask: rcs setup fee
+- ask: how much does rcs cost
+- ask: is rcs available on growth
+- words: rcs rich communication services setup fee registration carrier google beta
+- answer: RCS (beta) works on every plan and is switched on by request. The business pays a one-time setup fee for the country it sends from: USD 100 in most countries, USD 250 in France and USD 350 in the US (the US needs 100,000 messages a month and a US company). After that, each message is charged by the recipient's country, billed monthly in USD. The fee is refunded if Google or the carriers reject the registration. Approval takes about 7 to 10 working days in India and about 3 weeks in the US. The RCS row shows the fees for this region.
+- internal: The setup fee is a one-time charge in USD only; the sales deck's INR 10,000 for India is out of date. Enablement steps are in the Detailed SOP for RCS (Notion).
+- link: [RCS in Wati](https://support.wati.io/en/articles/12538755-introducing-rcs-in-wati)
+- rows: RCS
+
+## attributes
+- ask: how many custom attributes
+- ask: contact attribute limit
+- ask: attribute limit on growth
+- words: attribute attributes custom contact limit fields
+- answer: Custom contact attributes an account can create: Growth 50, Pro 100, Business 500. The limit can be raised on request. After a downgrade, attributes above the new limit stay; only new ones are blocked.
+- link: [Contact attributes](https://support.wati.io/en/articles/11463439-how-to-add-and-use-contact-attributes-in-wati)
+- rows: Custom contact attributes
+
+## astramulti
+- ask: one astra agent on multiple numbers
+- ask: astra agent on several whatsapp numbers
+- ask: same agent on many instagram accounts
+- words: astra agent multiple several numbers instagram accounts deploy one same
+- answer: One Astra agent can go live on several WhatsApp numbers or on several Instagram accounts, with one set of instructions and one knowledge base. One channel type per agent: numbers or Instagram accounts, not both. Several WhatsApp numbers need Business. Several Instagram accounts need Business, or Pro with the Multiple Social Channel Accounts add-on. Growth has one number and one Instagram account.
+- rows: One Astra agent deployed across multiple WhatsApp numbers or multiple Instagram accounts
+
+## calllog
+- ask: call logging hubspot
+- ask: whatsapp calls in zoho
+- ask: crm call logging on growth
+- words: call calls logging log crm hubspot zoho
+- answer: WhatsApp calls are logged in HubSpot or Zoho CRM as call activities. You need WhatsApp Calling and the CRM integration. HubSpot is Pro and Business, so Growth can log calls to Zoho only, with the call details but no recording, transcript or summary (those are Pro and Business).
+- link: [Call logging](https://support.wati.io/en/articles/15841175-how-to-enable-whatsapp-call-logging-for-hubspot-and-zoho-crm)
+- rows: CRM call logging (HubSpot and Zoho)

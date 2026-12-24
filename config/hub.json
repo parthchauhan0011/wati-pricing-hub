@@ -1,7 +1,7 @@
 {
   "_about": "Hub settings. Change the tracker URL or token here only; nothing else needs to change.",
-  "version": "2026-12-23.8",
-  "checked": "23 Dec 2026",
+  "version": "2026-12-24.9",
+  "checked": "24 Dec 2026",
   "tracker": {
     "endpoint": "https://script.google.com/macros/s/AKfycbz6At_HaOquS-yM2KYTaTqKzOcVNaL1tPJOmrRmHmXBEBM3UL42mx8e4oi593esutY/exec",
     "token": "wati-pricing-hub-2026"

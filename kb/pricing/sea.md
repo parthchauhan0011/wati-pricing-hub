@@ -46,11 +46,11 @@ that apply to every region are in all-regions.md. Formats: thousands commas are 
 
 ## Rate card add-ons (quoted by hand, not priced in the calculator)
 
-| id | domain | wh | whp | ctwa | ipw | teams | host | onb | wh10 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| singapore | S$69 | S$29 | gp | S$139 | S$225 | S$139 | S$1,389 | S$500 | S$129 |
-| malaysia | RM200 | RM80 | gp | RM400 | RM600 | RM400 | RM4,000 | RM1,600 | RM400 |
-| indonesia | Rp 900,000 | Rp 360,000 | gp | Rp 1,800,000 | - | Rp 3,600,000 | Rp 18,000,000 | Rp 1,800,000 | Rp 1,800,000 |
+| id | domain | ctwa | ipw | teams | host | onb | wh10 | social |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| singapore | S$69 | S$139 | S$225 | S$139 | S$1,389 | S$500 | S$129 | S$39 |
+| malaysia | RM200 | RM400 | RM600 | RM400 | RM4,000 | RM1,600 | RM400 | RM119 |
+| indonesia | Rp 900,000 | Rp 1,800,000 | - | Rp 3,600,000 | Rp 18,000,000 | Rp 1,800,000 | Rp 1,800,000 | Rp 540,000 |
 
 ## Extra automation trigger bands (non-MAC; plan currency)
 

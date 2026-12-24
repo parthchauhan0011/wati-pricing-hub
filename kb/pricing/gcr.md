@@ -40,10 +40,10 @@ that apply to every region are in all-regions.md. Formats: thousands commas are 
 
 ## Rate card add-ons (quoted by hand, not priced in the calculator)
 
-| id | domain | wh | whp | ctwa | ipw | teams | host | onb | wh10 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| hongkong | HK$400 | HK$160 | gp | HK$800 | HK$1,200 | HK$800 | HK$8,000 | HK$3,000 | HK$800 |
-| china | $50 | $20 | gp | $100 | $149 | $100 | $1,000 | $400 | $100 |
+| id | domain | ctwa | ipw | teams | host | onb | wh10 | social |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| hongkong | HK$400 | HK$800 | HK$1,200 | HK$800 | HK$8,000 | HK$3,000 | HK$800 | HK$240 |
+| china | $50 | $100 | $149 | $100 | $1,000 | $400 | $100 | $29 |
 
 ## Extra automation trigger bands (non-MAC; plan currency)
 

@@ -228,9 +228,9 @@
   },
   {
    "k": "forms",
-   "label": "Forms",
+   "label": "WhatsApp flows (Forms), up to 25",
    "unit": "month",
-   "hint": "Pro includes 2 forms and Business 10; this raises the ceiling to 25.",
+   "hint": "Pro includes 2 WhatsApp flows (Forms) and Business 10; this raises Business to 25.",
    "url": "https://support.wati.io/en/articles/11463180-how-to-create-and-use-whatsapp-flows-in-wati",
    "minPlan": "business"
   },

@@ -5,7 +5,7 @@ collection path; otherwise it is an article path under https://support.wati.io/e
 
 | Feature | Article |
 | --- | --- |
-| Connected channels | 11463002-how-to-use-the-multi-channel-team-inbox-in-wati |
+| Channels included | 11463002-how-to-use-the-multi-channel-team-inbox-in-wati |
 | WhatsApp Business API (official) | 11462968-understanding-whatsapp-business-api-and-wati |
 | Coexistence (WhatsApp Business app and API on the same number) | 11822421-how-to-connect-your-whatsapp-number-to-wati-via-whatsapp-coexistence-coex |
 | Multiple WhatsApp numbers | 11561205-manage-multiple-whatsapp-numbers-in-a-single-wati-account |
@@ -21,7 +21,6 @@ collection path; otherwise it is an article path under https://support.wati.io/e
 | Blue tick verification assistance | 11463201-how-to-apply-for-an-official-business-account-blue-tick-on-whatsapp |
 | Meta business verification assistance | 11462440-meta-business-verification-a-step-by-step-guide |
 | Google SSO and OTP sign-in, multi-account switching | 11462963-how-to-create-and-log-into-your-wati-account |
-| Full trial runs on Business plan features | 12521371-how-to-activate-your-free-higher-plan-trial-in-wati |
 | Shared Team Inbox | 11462955-introduction-to-wati-s-team-inbox |
 | Assign chats to operators or bots | 14664818-how-to-assign-a-conversation-to-agents-in-wati |
 | Quick replies | 11463011-how-to-create-and-use-quick-replies-in-wati |
@@ -55,7 +54,6 @@ collection path; otherwise it is an article path under https://support.wati.io/e
 | Keyword routing | 11463194-how-to-create-keyword-based-rules |
 | Chatbot webhooks and third-party connectors | 11463025-how-to-use-webhooks-in-wati-s-chatbot-builder |
 | Interconnected chatbots | 11463049-advanced-chatbot-builder-using-trigger-chatbot-node |
-| WhatsApp Flows | 11463180-how-to-create-and-use-whatsapp-flows-in-wati |
 | Instagram and Messenger automations (comment to DM, welcome, out of office, chatbots) | 14321671-how-to-set-up-comment-to-dm-automation-for-instagram |
 | Facebook and TikTok comment automation | 18681966-how-to-manage-tiktok-comments-and-set-up-comment-automation-in-wati |
 | Instagram ad comment automation | 18171588-how-to-manage-and-automate-instagram-ad-comments-in-wati |
@@ -87,7 +85,7 @@ collection path; otherwise it is an article path under https://support.wati.io/e
 | Lead attribution and conversion tracking | 11463598-how-to-track-ctwa-ad-conversions-in-wati |
 | Google click-to-message ads | 11462076-google-ctm-ads-all-you-need-to-know |
 | Multiple Meta business managers for CTWA | 14284454-how-to-connect-ad-accounts-from-different-business-managers-to-wati |
-| Forms | 14665717-how-to-create-and-use-custom-forms |
+| WhatsApp flows (Forms) | 11463180-how-to-create-and-use-whatsapp-flows-in-wati |
 | Team Inbox analytics | 11463148-how-to-use-team-inbox-analytics-in-wati |
 | Campaign and broadcast analytics | 11463454-how-to-view-campaign-analytics |
 | Scheduled Team Inbox reports | 11463143-how-to-schedule-and-use-the-team-inbox-report |
@@ -131,7 +129,7 @@ collection path; otherwise it is an article path under https://support.wati.io/e
 | Google Sheets plugin in chatbots | 11463037-how-to-collect-data-with-google-sheets-in-chatbots |
 | CRM call logging (HubSpot and Zoho) | 15841175-how-to-enable-whatsapp-call-logging-for-hubspot-and-zoho-crm |
 | Salesforce (incl. automatic contact sync) | @collections/15691894-integrating-salesforce |
-| Twilio | 11694867-how-to-integrate-wati-with-twilio |
+| Twilio for SMS | 11694867-how-to-integrate-wati-with-twilio |
 | MoEngage (send WhatsApp campaigns from MoEngage) | 18932915-how-to-send-whatsapp-campaigns-from-moengage-using-wati |
 | Pabbly Connect, Yotpo, ActiveCampaign | @collections/15691774-integrating-wati-with-automation-platforms |
 | Wati MCP server (connect ChatGPT, Claude and other assistants) | 15899958-how-to-manage-your-wati-workspace-using-the-wati-mcp-server |
