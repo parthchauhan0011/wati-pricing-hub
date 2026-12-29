@@ -42,7 +42,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: campaign retry
 - ask: retry failed broadcast
 - words: retry auto failed failure campaign broadcast pacing 131049
-- answer: Campaigns paused by Meta's template pacing can be retried for only the failed contacts, with a new template or an AI-fixed one: that's Smart Campaign Pacing, on every plan. Separately, messages that fail with Meta error 131049 ("Meta chose not to deliver") are auto-retried every 24 hours for up to 7 days from the dashboard. A campaign that stops because the wallet ran out of credits can be re-triggered after a top-up, within 7 days (new, 23 Dec 2026). The API version (Auto retry API) is Pro and Business; the update doesn't state the plan for the dashboard version, so confirm before promising it on Growth.
+- answer: Campaigns paused by Meta's template pacing can be retried for only the failed contacts, with a new template or an AI-fixed one: that's Smart Campaign Pacing, on every plan. Separately, messages that fail with Meta error 131049 ("Meta chose not to deliver") are auto-retried every 24 hours for up to 7 days from the dashboard. A campaign that stops because the wallet ran out of credits can be re-triggered after a top-up, within 7 days. The API version (Auto retry API) is Pro and Business; the update doesn't state the plan for the dashboard version, so confirm before promising it on Growth.
 - link: [Manage and retry paused campaigns](https://support.wati.io/en/articles/14119866-how-to-manage-and-retry-campaigns-paused-due-to-template-pacing)
 - link: [Auto retry API](https://docs.wati.io/reference/enable-auto-retry)
 - rows: Smart campaign pacing ;; Auto retry API ;; Re-trigger a campaign stopped for low credits
@@ -65,7 +65,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: ai credits for calls
 - ask: how much credit does a transcript use
 - words: ai credit credits copilot astra pool consume consumed usage expire transcript summary voice
-- answer: Wati AI credits are one pool for Wati AI and Astra: 2,000 / 5,000 / 20,000 a month on Growth / Pro / Business (on LATAM MAC plans, 5x or 10x the active contacts). They expire on the billing date and the allowance renews; top-ups start at 2,000 credits. Known costs: a Smart Automation rule uses 1 credit when it runs, a call transcript 3 credits plus 1 for a summary, and Astra for Shopify 3 credits per successful Shopify call.
+- answer: Wati AI credits are one pool for Wati AI and Astra: 2,000 / 5,000 / 20,000 a month on Growth / Pro / Business (on LATAM MAC plans, 5x or 10x the active contacts). They expire on the billing date and the allowance renews; top-ups start at 2,000 credits. Known costs: a Smart Automation rule uses 1 credit when it runs, a call transcript 3 credits plus 1 for a summary, an Astra voice call 2 credits per 15 seconds (8 a full minute), and Astra for Shopify 3 credits per successful Shopify call.
 - link: [Wati and Astra bundle plans and AI credits](https://support.wati.io/en/articles/17565154-understanding-wati-and-astra-bundle-plans-and-ai-credits)
 - rows: Wati AI credits a month
 
@@ -271,8 +271,11 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: same email multiple wati accounts
 - ask: login without tenant id
 - words: tenant tenants switch logout login sso otp account accounts email
-- answer: Google SSO and OTP sign-in let users with several Wati accounts switch between them without logging out, and log in without a Tenant ID.
-- rows: Google SSO and OTP sign-in, multi-account switching
+- ask: account switcher
+- ask: does account switcher replace multiple numbers
+- answer: Yes, on every plan. Click the profile icon, then Switch, and pick an account; it opens in a new tab and your other Wati tabs move to it. Log in with an email code or Google to see every account linked to your email (with a password you only see accounts that use that password). One account at a time per browser, an account with 2FA may ask for a code, and it is not in the mobile app yet. It does not replace multiple numbers: each account keeps its own number, inbox, contacts and subscription. One team handling several numbers in one inbox still needs Business.
+- link: [Log in without a Client ID and switch accounts](https://support.wati.io/en/articles/17780128-how-to-log-in-to-wati-without-a-client-id)
+- rows: Account switcher (move between Wati accounts without logging in again) ;; Google SSO and OTP sign-in
 
 ## trial
 - ask: what plan is the trial
@@ -300,6 +303,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: is astra on growth plan
 - words: astra agent agents voice included bundle outbound
 - answer: Astra comes with every Wati plan at no extra cost: 1 agent on Growth, 2 on Pro, unlimited on Business. Voice agents, call recording and transcripts, and the outbound calling API are Business only. Pro cannot buy more than 2 agents: there is no add-on, so a customer who needs more moves to Business.
+- internal: Voice is on Wati Business and Enterprise only. The 15-second billing post lists "Pro, Business": that Pro is the standalone Astra Pro plan (Astra team, 17 Dec 2026).
 - internal: Pro limit of 2 agents with no add-on confirmed by Naman, 23 Dec 2026.
 - link: [Wati and Astra bundle plans](https://support.wati.io/en/articles/17565154-understanding-wati-and-astra-bundle-plans-and-ai-credits)
 - link: [Astra outbound calling API](https://support.wati.io/en/articles/19021273-how-to-set-up-and-use-the-astra-outbound-calling-api)
@@ -329,7 +333,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: outbound calls
 - ask: call transcription
 - words: call calls calling recording transcript transcription summary voice dialer
-- answer: WhatsApp Calling works on every plan, on web and the mobile app, with call routing and post-call automations. Call recording, transcription and summaries were released for Pro and above (the mobile recording post lists all plans; confirm). The first 1,000 recording minutes a month are free; transcripts use 3 AI credits and summaries 1.
+- answer: WhatsApp Calling works on every plan, on web and the mobile app, with call routing and post-call automations. Call recording, transcription and summaries are on Pro and Business. The first 1,000 recording minutes a month are free; transcripts use 3 AI credits and summaries 1.
 - link: [Call recordings, transcripts and summaries](https://support.wati.io/en/articles/15252330-how-to-access-and-manage-call-recordings-transcripts-and-summaries-in-wati)
 - link: [WhatsApp Calling](https://support.wati.io/en/collections/15896977-whatsapp-calling)
 - rows: Call recording, transcription and summaries
@@ -341,7 +345,7 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - ask: resend campaign after recharge
 - ask: re trigger broadcast
 - words: retrigger re-trigger resend restart top up topup recharge wallet credits stopped campaign broadcast
-- answer: New on 23 Dec 2026: when a campaign stops because the wallet ran out of credits, it shows Stopped · No credits with a Re-trigger button. Top up (Admins and Billing Managers can do it right there), then an Admin or Broadcast Manager clicks Re-trigger and the campaign continues from where it stopped. Anyone already reached is not messaged or charged again. It works for 7 days after the send date and is not automatic. Rolled out to all Business users first; the release lists Growth, Pro and Business.
+- answer: When a campaign stops because the wallet ran out of credits, it shows Stopped · No credits with a Re-trigger button. Top up (Admins and Billing Managers can do it right there), then an Admin or Broadcast Manager clicks Re-trigger and the campaign continues from where it stopped. Anyone already reached is not messaged or charged again. It works for 7 days after the send date and is not automatic. Live for all Business accounts; Growth and Pro are rolling out in phases.
 - rows: Re-trigger a campaign stopped for low credits ;; Smart campaign pacing
 
 ## sar-aed
@@ -536,3 +540,30 @@ rows to show beside it (names exactly as in features.md). Optional: region tab, 
 - answer: WhatsApp calls are logged in HubSpot or Zoho CRM as call activities. You need WhatsApp Calling and the CRM integration. HubSpot is Pro and Business, so Growth can log calls to Zoho only, with the call details but no recording, transcript or summary (those are Pro and Business).
 - link: [Call logging](https://support.wati.io/en/articles/15841175-how-to-enable-whatsapp-call-logging-for-hubspot-and-zoho-crm)
 - rows: CRM call logging (HubSpot and Zoho)
+
+## voicebilling
+- ask: astra voice call cost
+- ask: how are astra voice calls billed
+- ask: voice credits per minute
+- ask: 15 second pulse billing
+- words: astra voice call calls credits minute second pulse billing cost charged rounding
+- answer: Astra voice calls are billed in 15-second pulses at 2 Wati AI credits each, so a full minute is 8 credits. After each full 15 seconds, 7 to 14 extra seconds count as one more pulse and 0 to 6 seconds are free. Example: a 26-second call is 2 pulses, 4 credits. Voice agents are Business only.
+- link: [Credit usage and billing in Astra](https://support.wati.io/en/articles/12135485-understanding-credit-usage-and-billing-in-astra)
+- rows: Astra voice call billing (15-second pulses) ;; Voice AI agent and custom voices
+
+## chatrecap
+- ask: what is the chat recap
+- ask: chat recap after coexistence
+- ask: see customers who never got a reply
+- words: chat recap coex coexistence history imported summary missed customers
+- answer: After a business connects through Coexistence and shares its chat history, Team Inbox opens a one-time "Your chat recap" of up to 6 months of chats: customers who never heard back, customers to follow up, first reply time, repeated replies and top topics, each with a button to act. It is on every plan, for owners and admins, and stays through the trial and for 30 days after they subscribe. It is rolling out to 20% of new Coexistence sign-ups, so don't promise it on a specific account. Shopify sign-ups are not included yet.
+- rows: Your chat recap (summary of imported chats after connecting with Coexistence) ;; Coexistence (WhatsApp Business app and API on the same number)
+
+## campaigngoals
+- ask: campaign goals
+- ask: campaign goals on growth
+- ask: click goals on which plan
+- words: campaign goal goals read reply click target benchmark
+- answer: Campaign goals let you set a read, reply or click target for a campaign and track results against it month on month. Read and reply goals are on every plan; click goals need click tracking, so Pro and Business. It is rolling out to about 20% of accounts first.
+- link: [Set campaign goals](https://support.wati.io/en/articles/18710353-how-to-set-campaign-goals-and-track-goal-completion)
+- rows: Campaign goals and ROI ;; URL click tracking

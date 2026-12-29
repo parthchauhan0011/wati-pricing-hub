@@ -42,7 +42,8 @@ function vm(v, x) { return money(x, v.sym); }
 function TICKH() { return '<span class="yes" role="img" aria-label="Included">' + TICK + '</span>'; }
 function CROSSH() { return '<span class="no" role="img" aria-label="Not available">' + CROSS + '</span>'; }
 var TAGS = { new: ["tag--new", "New"], roll: ["tag--roll", "Rolling out"], beta: ["tag--beta", "Beta"], soon: ["tag--soon", "Soon"], check: ["tag--check", "Check"], region: ["tag--region", "Region only"] };
-function tagHtml(t) { return (t && TAGS[t]) ? ' <span class="tag ' + TAGS[t][0] + '">' + TAGS[t][1] + '</span>' : ""; }
+function hasTag(t, k) { return String(t || "").split(/\s+/).indexOf(k) !== -1; }   /* a row can carry two tags: "new roll" */
+function tagHtml(t) { return String(t || "").split(/\s+/).map(function (k) { return TAGS[k] ? ' <span class="tag ' + TAGS[k][0] + '">' + TAGS[k][1] + '</span>' : ""; }).join(""); }
 /* a help article only when kb/support-links.md names one: no search links that may find nothing */
 /* paid services (kb/journey.md, Chargebee prices) in the price list's currency, else USD */
 function servicePrices(keys, v) {
@@ -662,10 +663,10 @@ function availabilityText(r, P, vid) {
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 function tagLine(r) {
-  if (r.tag === "roll") return "Rolling out: live for part of eligible accounts.";
-  if (r.tag === "check") return "Check: sources disagree. Confirm before quoting." + (r.note ? " " + r.note : "");
-  if (r.tag === "soon") return "Marked coming soon.";
-  if (r.tag === "beta") return "In beta.";
+  if (hasTag(r.tag, "roll")) return "Rolling out: live for part of eligible accounts.";
+  if (hasTag(r.tag, "check")) return "Check: sources disagree. Confirm before quoting." + (r.note ? " " + r.note : "");
+  if (hasTag(r.tag, "soon")) return "Marked coming soon.";
+  if (hasTag(r.tag, "beta")) return "In beta.";
   return "";
 }
 function miniTable(rows, vid) {

@@ -9,7 +9,8 @@ in the price list's currency ({pack} = users per pack). Put the price phrase in 
 request" where a list has no price. Add-ons: number social domain opscope masking roundrobin blitz ctwa byoa
 wh10 ipw host onb forms apihigh apilimit teams build.
 Show current plans and prices only: no "for new customers" or "since <date>" wording.
-Tags: new, roll (rolling out), beta, soon, check (sources disagree), region (region only).
+Tags: new, roll (rolling out), beta, soon, check (sources disagree), region (region only). Two tags on one
+row: separate them with a space, e.g. "new roll".
 Search words help the Ask box and the page search find a row by other names.
 
 ## channels | Channels
@@ -30,6 +31,7 @@ Search words help the Ask box and the page search find a row by other names.
 | Web chat widget with Team Inbox | y | y | y | WebChat phase 2: full Team Inbox channel, lead qualification form, permanent history (Sep 2026). |  |  |
 | WhatsApp Calling | y | y | y | Calling on web and the Wati mobile app (iOS and Android). |  |  |
 | WhatsApp Groups | n | n | y | Number must be OBA verified. Up to 7 contacts a group. Groups API included. |  |  |
+| Your chat recap (summary of imported chats after connecting with Coexistence) | y | y | y | A one-time summary in Team Inbox of up to 6 months of imported chats: customers who never heard back, follow-ups, first reply time and top topics, each with a button to act. For owners and admins who connect with Coexistence and share chat history. Rolling out to 20% of new Coexistence sign-ups; Shopify sign-ups are not included yet. "See all topics" is on trial, Pro and Business. | new roll | coex chat history recap insights |
 | WhatsApp usernames (BSUID) support | y | y | y |  |  |  |
 
 ## setup | WhatsApp and account setup
@@ -39,7 +41,8 @@ Search words help the Ask box and the page search find a row by other names.
 | Blue tick verification assistance | y | y | y |  |  |  |
 | Meta business verification assistance | y | y | y |  |  |  |
 | Custom domain | a:[{price:domain} one time] | a:[{price:domain} one time] | y |  |  |  |
-| Google SSO and OTP sign-in, multi-account switching | y | y | y |  |  |  |
+| Google SSO and OTP sign-in | y | y | y | Log in with Google or an email code, no Client ID needed. |  | login without tenant id client id |
+| Account switcher (move between Wati accounts without logging in again) | y | y | y | Profile icon, then Switch. Shows every account linked to your email; search by WhatsApp name, number or Client ID. Log in with an email code or Google to see them all. One account at a time per browser, and an account with 2FA may ask for a code. Works on desktop and mobile web; not in the mobile app yet. Each account keeps its own number, inbox and subscription, so it does not replace multiple numbers on Business. | new | switch accounts multi-account switching tenants |
 
 ## inbox | Team Inbox and operators
 
@@ -103,7 +106,7 @@ Search words help the Ask box and the page search find a row by other names.
 | AI Assist node (collect details in normal conversation) | n | y | y |  |  |  |
 | Customer no-response trigger with follow-up sequence | n | y | y |  |  |  |
 | Run on a routine (hourly, daily, weekly rules) | n | y | y |  | roll |  |
-| Run on a date and time (fixed date or contact's own date) | n | y | y |  | roll |  |
+| Run on a date and time (fixed date or contact's own date) | n | y | y | For renewals, birthdays, anniversaries and appointment reminders. Runs once, every month or every year, before or after the date. Rolling out to 15% of Pro and Business accounts first. | new roll | birthday renewal reminder anniversary schedule |
 | Link campaigns to automation actions | y | y | y |  |  |  |
 | Build chatbots and rules from ChatGPT or Claude via MCP | y | y | y |  |  |  |
 | Automations overview in analytics | y | y | y |  | new |  |
@@ -126,9 +129,9 @@ Search words help the Ask box and the page search find a row by other names.
 | Smart campaign pacing | y | y | y |  |  |  |
 | Auto-launch campaign when template is approved | y | y | y |  |  |  |
 | Invalid contacts no longer stop a campaign | y | y | y |  |  |  |
-| Re-trigger a campaign stopped for low credits | y | y | y | New 23 Dec 2026. A campaign that ran out of credits shows Stopped · No credits with a Re-trigger button: top up, click, and it picks up where it stopped. Contacts already reached are not messaged or charged again. An Admin or Broadcast Manager clicks it, within 7 days of the send date. Rolled out to all Business users first; the release lists Growth, Pro and Business. Help article coming. | roll | retrigger re-trigger resend restart top up topup wallet out of credits stopped campaign no credits |
+| Re-trigger a campaign stopped for low credits | y | y | y | A campaign that ran out of credits shows Stopped · No credits with a Re-trigger button: top up, click, and it picks up where it stopped. Contacts already reached are not messaged or charged again. An Admin or Broadcast Manager clicks it, within 7 days of the send date. Live for all Business accounts; Growth and Pro are rolling out in phases. | new roll | retrigger re-trigger resend restart top up topup wallet out of credits stopped campaign no credits |
 | Campaign calendar and Wati recommended campaigns | n | y | y |  |  |  |
-| Campaign goals and ROI | y | y | y | Rolling out to about 20% of accounts first. | roll |  |
+| Campaign goals and ROI | y:read and reply goals | y:read, reply and click goals | y:read, reply and click goals | Set a read, reply or click goal for a campaign and track results against it month on month. Click goals need click tracking (Pro and Business). Rolling out to about 20% of accounts first. | new roll | campaign goal target benchmark |
 | Measure campaign ROI (Shopify revenue) | n | y | y | For Shopify app users. |  |  |
 | 200 messages a second (Blitz) | n | n | a:[{price:blitz} a month] |  |  |  |
 
@@ -163,7 +166,7 @@ Search words help the Ask box and the page search find a row by other names.
 | Feature | Growth | Pro | Business | Note | Tag | Search words |
 | --- | --- | --- | --- | --- | --- | --- |
 | Export reports on demand | y | y | y |  |  |  |
-| Team Inbox analytics | Basic dashboard | Full analytics | Full analytics | The rate card gives Pro full analytics; the public comparison page shows Pro on the basic dashboard. | check |  |
+| Team Inbox analytics | Basic dashboard | Full analytics | Full analytics |  |  |  |
 | Campaign and broadcast analytics | n | y | y |  |  |  |
 | Operator availability metrics | n | y | y |  |  |  |
 | Ticket efficiency metrics | n | y | y |  |  |  |
@@ -205,7 +208,7 @@ Search words help the Ask box and the page search find a row by other names.
 | Campaign ROI from Shopify revenue | n | y | y |  |  |  |
 
 ## ai | Wati AI and Astra AI agents
-> Since Oct and Nov 2026 every plan includes Astra at no extra cost. Wati AI credits are one shared pool for Wati AI and Astra.
+> Every plan includes Astra at no extra cost. Wati AI credits are one shared pool for Wati AI and Astra.
 
 | Feature | Growth | Pro | Business | Note | Tag | Search words |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -217,6 +220,7 @@ Search words help the Ask box and the page search find a row by other names.
 | Knowledge base automation | n | y | y |  |  |  |
 | Slack summaries | n | y | y |  |  |  |
 | Voice AI agent and custom voices | n | n | y |  |  |  |
+| Astra voice call billing (15-second pulses) | n | n | 2 credits per 15 seconds ;; 8 credits a full minute | Calls are charged for the time used, not rounded up to a full minute. After each full 15 seconds, 7 to 14 extra seconds count as one more pulse and 0 to 6 seconds are free. A 26-second call is 2 pulses, 4 credits. | new | voice credits per minute pulse call cost |
 | Astra call recording and transcripts | n | n | y |  |  |  |
 | Astra outbound calling API | n | n | y |  | new |  |
 | Astra learns from Wati chat history | n | y | y |  | roll |  |
@@ -233,7 +237,7 @@ Search words help the Ask box and the page search find a row by other names.
 | Call routing and post-call automations | y | y | y |  |  |  |
 | Contact owner routing for calls | n | y | y |  |  |  |
 | Dialer list | y | y | y |  |  |  |
-| Call recording, transcription and summaries | n | y | y | First 1,000 recording minutes a month free. Transcript 3 credits, summary 1 credit. The mobile recording post lists all plans. | check |  |
+| Call recording, transcription and summaries | n | y | y | First 1,000 recording minutes a month free. Transcript 3 credits, summary 1 credit. |  |  |
 | Call recordings vault and auto-deletion policy | y | y | y |  |  |  |
 | Calling APIs and webhooks | n | n | y |  |  |  |
 

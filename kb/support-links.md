@@ -20,7 +20,8 @@ collection path; otherwise it is an article path under https://support.wati.io/e
 | WhatsApp usernames (BSUID) support | 15418392-whatsapp-usernames-are-here-a-guide-to-bsuid-and-what-it-means-for-your-business |
 | Blue tick verification assistance | 11463201-how-to-apply-for-an-official-business-account-blue-tick-on-whatsapp |
 | Meta business verification assistance | 11462440-meta-business-verification-a-step-by-step-guide |
-| Google SSO and OTP sign-in, multi-account switching | 11462963-how-to-create-and-log-into-your-wati-account |
+| Google SSO and OTP sign-in | 11462963-how-to-create-and-log-into-your-wati-account |
+| Account switcher (move between Wati accounts without logging in again) | 17780128-how-to-log-in-to-wati-without-a-client-id |
 | Shared Team Inbox | 11462955-introduction-to-wati-s-team-inbox |
 | Assign chats to operators or bots | 14664818-how-to-assign-a-conversation-to-agents-in-wati |
 | Quick replies | 11463011-how-to-create-and-use-quick-replies-in-wati |
@@ -115,6 +116,7 @@ collection path; otherwise it is an article path under https://support.wati.io/e
 | Agent actions library | 13193207-introducing-the-actions-library-in-astra |
 | Slack summaries | 14460617-how-to-connect-your-slack-to-astra |
 | Voice AI agent and custom voices | 13193217-how-to-enable-astra-voice-ai-agent-for-whatsapp-calling-in-wati |
+| Astra voice call billing (15-second pulses) | 12135485-understanding-credit-usage-and-billing-in-astra |
 | Astra outbound calling API | 19021273-how-to-set-up-and-use-the-astra-outbound-calling-api |
 | Wati AI Ask and Agents | 16527975-how-to-use-ask-wati-ai-and-wati-ai-agents |
 | Bring your own AI agent (AI Operator, BYOA) | 12320095-how-to-use-connect-ai-agents-feature-to-connect-and-manage-your-own-ai-agents-in-wati |
